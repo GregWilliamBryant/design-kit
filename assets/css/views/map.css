@@ -28,6 +28,8 @@
 .map-region-head a:hover{color:var(--accent-text)}.map-region-head a:hover svg{color:inherit}
 .map-region-head p{margin:var(--space-1) 0 0;color:var(--text-secondary);font:400 calc(clamp(20px,var(--k) * 13px,30px))/1.4 var(--font-sans);white-space:nowrap}
 .map-group{position:absolute;margin:0;height:40px;display:flex;align-items:flex-end;padding-bottom:var(--space-2);border-bottom:1px solid var(--border-subtle);color:var(--text-muted);font:600 calc(clamp(18px,var(--k) * 12px,28px))/1.1 var(--font-sans);white-space:nowrap}
+.map-group.map-group--sub{font-weight:500;font-size:calc(clamp(15px,var(--k) * 10px,24px));border-bottom-style:dashed}
+.map-subhead{margin:var(--space-5) 0 var(--space-2);color:var(--text-secondary);font:500 15px/22px var(--font-sans)}
 
 /* Tiles, shared by map and area gallery */
 .map-tile{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;background:var(--surface-chrome);border:1px solid var(--border-subtle);border-radius:var(--radius-lg)}

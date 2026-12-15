@@ -10,6 +10,7 @@ import reference, { renderSection, sectionHref, topicForRoute, tocTree } from '.
 import layouts from './views/layouts.js';
 import learn from './views/learn.js';
 import agents from './views/agents.js';
+import { track, direction } from './nav.js';
 import search, { openSearch } from './views/search.js';
 
 const views = { map: mapView, landscape, topic, bible: reference, layouts, learn, agents, search };
@@ -128,7 +129,14 @@ async function render() {
   main.replaceChildren(); main.scrollTop = 0; main.style.cssText = ''; $('status-extra').textContent = '';
   if (narrow()) app.classList.add('side-closed');
   closeMore();
+  track(location.hash.split('?')[0] || '#/map');
   const el = document.createElement('div'); el.className = 'hb-view'; el.style.cssText = 'height:100%;position:relative'; main.append(el);
+  // Opening a page zooms out and slides in; going back arrives from the other side.
+  if (rendered) {
+    const opens = route.name === 'topic' || (route.name === 'map' && route.parts.length);
+    if (direction() === 'back') el.classList.add('hb-enter-back'); else if (opens) el.classList.add('hb-enter');
+    el.addEventListener('animationend', () => el.classList.remove('hb-enter', 'hb-enter-back'), { once: true });
+  }
   $('status-route').textContent = route.hash;
   const at = views[route.name] ? route.name : 'map';
   document.querySelectorAll('.hb-rail a').forEach(a => { a.classList.toggle('is-active', a.dataset.name === at); a.toggleAttribute('aria-current', a.dataset.name === at); });

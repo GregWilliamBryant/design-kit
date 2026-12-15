@@ -33,7 +33,11 @@ export async function loadModel() {
   ]);
   const areas = map.areas.map((a, i) => ({
     ...a, index: i, tab: AREA_INFO[a.id]?.tab || a.title, intro: AREA_INFO[a.id]?.intro || a.short,
-    groups: a.groups.map(g => ({ title: g.title, tiles: g.topics.map(slug => tileModel(slug, topics, canvas)) }))
+    groups: a.groups.map(g => {
+      const tiles = g.topics.map(slug => tileModel(slug, topics, canvas)), by = new Map(tiles.map(t => [t.slug, t]));
+      // Third level: a big group may be split into named sets. `tiles` stays the whole group.
+      return { title: g.title, tiles, subs: g.sub?.map(u => ({ title: u.title, tiles: u.topics.map(x => by.get(x)).filter(Boolean) })) || null };
+    })
   }));
   return { areas, byId: Object.fromEntries(areas.map(a => [a.id, a])) };
 }

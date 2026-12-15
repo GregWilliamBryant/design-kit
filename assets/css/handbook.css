@@ -87,3 +87,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--surface-base);co
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.hb-title,.hb-rail,.hb-side,.hb-status,#overlay{display:none!important}.hb-app{display:block;height:auto}html,body{overflow:visible;height:auto}.hb-main{overflow:visible}}
 .hb-bell{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+
+/* Page transitions: opening zooms out and slides in; Back plays it in reverse. Motion only, no style change. */
+@keyframes hb-in{from{opacity:0;transform:translateX(48px) scale(1.07)}to{opacity:1;transform:none}}
+@keyframes hb-out{from{opacity:1;transform:none}to{opacity:0;transform:translateX(48px) scale(1.07)}}
+@keyframes hb-in-back{from{opacity:0;transform:translateX(-32px) scale(.95)}to{opacity:1;transform:none}}
+.hb-enter{animation:hb-in 320ms cubic-bezier(.2,.7,.2,1) both}
+.hb-enter-back{animation:hb-in-back 280ms cubic-bezier(.2,.7,.2,1) both}
+.hb-leave{animation:hb-out 240ms cubic-bezier(.5,0,.8,.4) both;pointer-events:none}
+.hb-main:has(.hb-enter,.hb-enter-back,.hb-leave){overflow:hidden}
+/* The persistent Back button */
+.hb-backbar{position:sticky;top:0;z-index:5;display:flex;padding:var(--space-2) 0;margin-bottom:var(--space-2);background:var(--surface-base)}

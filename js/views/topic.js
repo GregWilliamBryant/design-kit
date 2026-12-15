@@ -2,6 +2,7 @@
 import { loadTopics, loadMap, loadJSON, pref } from '../store.js';
 import { esc, h, copy } from '../ui.js';
 import { icon } from '../icons.js';
+import { backBar, wireBack } from '../nav.js';
 import { sectionHref } from './reference.js';
 import { ITEM_SLUGS, itemPageHref } from '../ref-bible.js';
 import { createStage } from '../topic-stage.js';
@@ -156,6 +157,7 @@ async function mount(el, route, ctx) {
   const desc = String(t.description || '').split(/\n{2,}/).filter(Boolean);
 
   el.innerHTML = `<article class="tp-page">
+    ${backBar(`#/map${area ? '/' + esc(area.id) : ''}`)}
     <header><p class="hb-kicker">${esc(t.layer || group?.title || area?.title || 'Topic')}</p>
       <h1 class="hb-h1">${esc(t.title)}</h1>${t.short ? `<p class="tp-short">${fmt(t.short)}</p>` : ''}</header>
     <div data-picture class="tp-picture"></div>
@@ -178,6 +180,7 @@ async function mount(el, route, ctx) {
       <button type="button" class="tk-button tk-button--primary" data-act="md">Copy as Markdown</button>
     </footer></article>`;
 
+  wireBack(el);
   const q = s => el.querySelector(s);
   const picture = q('[data-picture]');
   let stage = null;

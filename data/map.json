@@ -40,6 +40,32 @@
       "lines",
       "themes",
       "tokens"
+     ],
+     "sub": [
+      {
+       "title": "Surfaces and lines",
+       "topics": [
+        "colour",
+        "surfaces",
+        "lines"
+       ]
+      },
+      {
+       "title": "Ink and accents",
+       "topics": [
+        "ink",
+        "ember",
+        "signal",
+        "signatures"
+       ]
+      },
+      {
+       "title": "Themes and tokens",
+       "topics": [
+        "themes",
+        "tokens"
+       ]
+      }
      ]
     },
     {
@@ -52,6 +78,25 @@
       "ember-glow",
       "signal-term",
       "ink-term"
+     ],
+     "sub": [
+      {
+       "title": "Depth",
+       "topics": [
+        "depth",
+        "depth-layers",
+        "edge-light"
+       ]
+      },
+      {
+       "title": "Light and ink",
+       "topics": [
+        "ember-term",
+        "ember-glow",
+        "signal-term",
+        "ink-term"
+       ]
+      }
      ]
     },
     {
@@ -69,6 +114,40 @@
       "type-caption",
       "type-code",
       "type-code-sm"
+     ],
+     "sub": [
+      {
+       "title": "The scale",
+       "topics": [
+        "type"
+       ]
+      },
+      {
+       "title": "Headings",
+       "topics": [
+        "type-title-lg",
+        "type-title",
+        "type-heading"
+       ]
+      },
+      {
+       "title": "Reading",
+       "topics": [
+        "type-prose",
+        "type-body",
+        "type-control",
+        "type-notice"
+       ]
+      },
+      {
+       "title": "Small and code",
+       "topics": [
+        "type-label",
+        "type-caption",
+        "type-code",
+        "type-code-sm"
+       ]
+      }
      ]
     },
     {
@@ -79,6 +158,23 @@
       "sizes",
       "shadows-glows",
       "icons"
+     ],
+     "sub": [
+      {
+       "title": "Measure",
+       "topics": [
+        "space",
+        "radius",
+        "sizes"
+       ]
+      },
+      {
+       "title": "Effects and icons",
+       "topics": [
+        "shadows-glows",
+        "icons"
+       ]
+      }
      ]
     }
    ]
@@ -97,6 +193,24 @@
       "button-danger",
       "button-confirm",
       "button-icon"
+     ],
+     "sub": [
+      {
+       "title": "Everyday",
+       "topics": [
+        "button-primary",
+        "button-secondary",
+        "button-ghost"
+       ]
+      },
+      {
+       "title": "Careful and compact",
+       "topics": [
+        "button-danger",
+        "button-confirm",
+        "button-icon"
+       ]
+      }
      ]
     },
     {
@@ -130,6 +244,24 @@
       "tabs",
       "code-block",
       "empty-state"
+     ],
+     "sub": [
+      {
+       "title": "Grouping",
+       "topics": [
+        "panel",
+        "row",
+        "table"
+       ]
+      },
+      {
+       "title": "Showing",
+       "topics": [
+        "tabs",
+        "code-block",
+        "empty-state"
+       ]
+      }
      ]
     },
     {
@@ -153,6 +285,23 @@
       "side-rail",
       "status-bar",
       "tab-bar"
+     ],
+     "sub": [
+      {
+       "title": "Top and sides",
+       "topics": [
+        "title-bar",
+        "toolbar",
+        "side-rail"
+       ]
+      },
+      {
+       "title": "Bottom",
+       "topics": [
+        "status-bar",
+        "tab-bar"
+       ]
+      }
      ]
     },
     {
@@ -178,6 +327,23 @@
       "action-menu",
       "switcher",
       "popover"
+     ],
+     "sub": [
+      {
+       "title": "The rule",
+       "topics": [
+        "floating-layers",
+        "popover"
+       ]
+      },
+      {
+       "title": "Menus",
+       "topics": [
+        "nav-menu",
+        "action-menu",
+        "switcher"
+       ]
+      }
      ]
     },
     {
@@ -211,6 +377,29 @@
       "layout-desktop",
       "layout-ultrawide",
       "layout-4k"
+     ],
+     "sub": [
+      {
+       "title": "Principles",
+       "topics": [
+        "layout-and-touch"
+       ]
+      },
+      {
+       "title": "Handheld and web",
+       "topics": [
+        "layout-mobile",
+        "layout-web"
+       ]
+      },
+      {
+       "title": "Big screens",
+       "topics": [
+        "layout-desktop",
+        "layout-ultrawide",
+        "layout-4k"
+       ]
+      }
      ]
     }
    ]
@@ -248,6 +437,31 @@
       "board-Ultrawide",
       "board-UHD4KOverview",
       "board-UHD4KSplit"
+     ],
+     "sub": [
+      {
+       "title": "Phone",
+       "topics": [
+        "board-Phone1Builds",
+        "board-Phone2Detail",
+        "board-Phone3Notices"
+       ]
+      },
+      {
+       "title": "Desktop",
+       "topics": [
+        "board-Desk1080Workspace",
+        "board-Desk1080Layers"
+       ]
+      },
+      {
+       "title": "Wide and 4K",
+       "topics": [
+        "board-Ultrawide",
+        "board-UHD4KOverview",
+        "board-UHD4KSplit"
+       ]
+      }
      ]
     }
    ]

@@ -2,6 +2,7 @@
 import { esc, reducedMotion } from './ui.js';
 import { icon } from './icons.js';
 import { pref } from './store.js';
+import { backBar, wireBack } from './nav.js';
 import { COLUMNS, tileHTML, renderPreview, fitPreview } from './map-data.js';
 
 /** Neighbours by map position: up and down within a column, left and right across columns. */
@@ -29,6 +30,7 @@ export function mountArea(root, model, area, ctx) {
     boards: `<div class="map-lab"><span>See all the boards on one canvas:</span><a class="tk-button tk-button--primary" href="#/landscape">Open the canvas</a></div>`
   }[area.id] || '';
   body.innerHTML = `<div class="map-area-inner">
+${backBar('#/map')}
 <header class="map-area-head">
   <p class="hb-kicker">Area ${area.index + 1} of ${n}</p>
   <h1 class="hb-h1">${esc(area.title)}</h1>
@@ -37,12 +39,13 @@ export function mountArea(root, model, area, ctx) {
   <nav class="map-jump" aria-label="Groups">${area.groups.map((g, i) => `<button class="tk-button tk-button--ghost" data-group="${i}">${esc(g.title)} <span class="map-count">${g.tiles.length}</span></button>`).join('')}</nav></div>
 </header>
 ${lab}
-${area.groups.map((g, i) => `<section class="map-gallery-group" data-g="${i}" aria-label="${esc(g.title)}"><h2 class="hb-h2">${esc(g.title)}</h2><div class="map-gallery">${g.tiles.map(t => tileHTML(t)).join('')}</div></section>`).join('')}
+${area.groups.map((g, i) => `<section class="map-gallery-group" data-g="${i}" aria-label="${esc(g.title)}"><h2 class="hb-h2">${esc(g.title)}</h2>${g.subs ? g.subs.map(u => `<h3 class="map-subhead">${esc(u.title)} <span class="map-count">${u.tiles.length}</span></h3><div class="map-gallery">${u.tiles.map(t => tileHTML(t)).join('')}</div>`).join('') : `<div class="map-gallery">${g.tiles.map(t => tileHTML(t)).join('')}</div>`}</section>`).join('')}
 <nav class="map-ways" aria-label="Neighbouring areas"><h2 class="hb-h2">Keep exploring</h2>
 <div class="map-compass">${way('up', 'Up')}${way('left', 'Left')}${way('right', 'Right')}${way('down', 'Down')}<div class="map-compass-here"><span class="map-way-dir">You are here</span><span class="map-way-title">${esc(area.title)}</span><span class="map-way-short">${esc(area.short)}</span></div></div>
 <div class="map-pager"><a class="tk-button tk-button--ghost" href="#/map/${prev.id}">${icon('back', 18)}${esc(prev.title)}<span class="tk-kbd">[</span></a><a class="tk-button tk-button--ghost" href="#/map/${next.id}">${esc(next.title)}${icon('next', 18)}<span class="tk-kbd">]</span></a></div>
 </nav></div>`;
   root.append(body);
+  wireBack(body);
 
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;

@@ -11,7 +11,7 @@ assets/css/tokens.css bundle.css board.css   verbatim from the spec. NEVER edit.
 assets/css/handbook.css   shell; assets/css/views/<view>.css  one per view
 boards/*.html             15 Canvas boards, verbatim
 data/tokens.json canvas.json callouts.json   from the companion pack
-data/map.json             category hierarchy: areas > groups > topic slugs
+data/map.json             category hierarchy: areas > groups > (optional sets, `sub`) > topic slugs; `topics` stays the whole group
 data/topics/*.json        topic content (schema below)
 js/main.js router.js store.js ui.js icons.js panzoom.js
 js/views/<view>.js

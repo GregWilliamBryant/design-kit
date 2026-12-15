@@ -20,11 +20,14 @@ function layout(model) {
       const w = col.cols * TW + (col.cols - 1) * GAP + PAD * 2;
       const groups = [];
       let cx = 0, y = HEAD, shelf = 0;
-      for (const g of area.groups) {
+      // A group with sets becomes its own heading across the area, then one shelf per set.
+      const shelves = area.groups.flatMap(g => g.subs ? [{ title: g.title, tiles: [], head: true }, ...g.subs.map(u => ({ title: u.title, tiles: u.tiles, sub: true }))] : [g]);
+      for (const g of shelves) {
+        if (g.head) { if (cx) { y += shelf + GAP; cx = 0; shelf = 0; } groups.push({ title: g.title, x: PAD, y, w: col.cols * TW + (col.cols - 1) * GAP, tiles: [], head: true }); y += GH + 4; continue; }
         const span = Math.min(col.cols, g.tiles.length), rows = Math.ceil(g.tiles.length / col.cols);
         if (cx && cx + span > col.cols) { y += shelf + GAP; cx = 0; shelf = 0; }
         const gx = PAD + cx * (TW + GAP), gy = y;
-        groups.push({ title: g.title, x: gx, y: gy, w: span * TW + (span - 1) * GAP, tiles: g.tiles.map((t, i) => ({ t, x: gx + (i % col.cols) * (TW + GAP), y: gy + GH + Math.floor(i / col.cols) * (TH + GAP) })) });
+        groups.push({ title: g.title, sub: g.sub, x: gx, y: gy, w: span * TW + (span - 1) * GAP, tiles: g.tiles.map((t, i) => ({ t, x: gx + (i % col.cols) * (TW + GAP), y: gy + GH + Math.floor(i / col.cols) * (TH + GAP) })) });
         shelf = Math.max(shelf, GH + rows * (TH + GAP) - GAP);
         cx += span;
         if (cx >= col.cols) { y += shelf + GAP; cx = 0; shelf = 0; }
@@ -85,14 +88,16 @@ export function mountWorld(root, model, ctx, tabs) {
 ${links.map(l => `<span class="map-path-label" style="left:${l.mx}px;top:${l.my}px" aria-hidden="true">${esc(l.words)}</span>`).join('')}
 ${regions.map(r => `<section class="map-region${r.area.id === 'start' ? ' is-start' : ''}" data-area="${r.area.id}" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px" aria-label="${esc(r.area.title)}">
 <header class="map-region-head"><h2><a href="#/map/${r.area.id}" draggable="false">${esc(r.area.title)}${icon('next', 24)}</a></h2><p>${esc(r.area.short)}</p></header>
-${r.groups.map(g => `<h3 class="map-group" style="left:${g.x}px;top:${g.y}px;width:${g.w}px">${esc(g.title)}</h3>${g.tiles.map(c => tileHTML(c.t, `left:${c.x}px;top:${c.y}px;width:${TW}px;height:${TH}px`)).join('')}`).join('')}
+${r.groups.map(g => `<h3 class="map-group${g.head ? ' map-group--head' : ''}${g.sub ? ' map-group--sub' : ''}" style="left:${g.x}px;top:${g.y}px;width:${g.w}px">${esc(g.title)}</h3>${g.tiles.map(c => tileHTML(c.t, `left:${c.x}px;top:${c.y}px;width:${TW}px;height:${TH}px`)).join('')}`).join('')}
 <div class="map-far"><a class="map-far-title" href="#/map/${r.area.id}" draggable="false"><span>${esc(r.area.title)}</span><small>${r.groups.reduce((s, g) => s + g.tiles.length, 0)} topics</small></a>
 <div class="map-far-art" aria-hidden="true" inert></div>
 <div class="map-far-groups">${r.groups.map(g => g.tiles.map(c => `<a href="${esc(c.t.href)}" draggable="false">${esc(c.t.title)}</a>`).join('')).join('')}</div></div>
 </section>`).join('')}
 </div></div>
 <div class="map-signs">${['up', 'down', 'left', 'right'].map(d => `<button class="map-float map-sign map-sign--${d}" data-dir="${d}" hidden></button>`).join('')}</div>
-<div class="map-float map-zoom" role="group" aria-label="Zoom">
+<div class="map-float map-zoom" role="group" aria-label="Zoom and move between areas">
+<button class="tk-button tk-button--ghost tk-button--icon" data-step="-1" aria-label="Previous area" data-tip="Previous area" data-kbd="[">${icon('back')}</button>
+<button class="tk-button tk-button--ghost tk-button--icon" data-step="1" aria-label="Next area" data-tip="Next area" data-kbd="]">${icon('next')}</button>
 <button class="tk-button tk-button--ghost tk-button--icon" data-zoom="out" aria-label="Zoom out" data-tip="Zoom out" data-kbd="-">${icon('minus')}</button>
 <button class="tk-button tk-button--ghost tk-button--icon" data-zoom="in" aria-label="Zoom in" data-tip="Zoom in" data-kbd="+">${icon('plus')}</button>
 <button class="tk-button tk-button--ghost tk-button--icon" data-zoom="fit" aria-label="Fit the whole map" data-tip="Fit the whole map" data-kbd="0">${icon('fit')}</button></div>
@@ -123,6 +128,7 @@ ${r.groups.map(g => `<h3 class="map-group" style="left:${g.x}px;top:${g.y}px;wid
     Object.assign(bounds, { x: -e, y: -e, w: W + e * 2, h: H + e * 2 });
   }
 
+  let hoverT = 0, hoverEl = null, armed = true, restAt = null;
   let level = '', step = null, current = '', tab = null, atFit = false, saveTimer = 0, drawTimer = 0, pz = null, dims = size();
   const centre = v => ({ x: (dims.w / 2 - v.x) / v.z, y: (dims.h / 2 - v.y) / v.z });
 
@@ -231,16 +237,21 @@ ${r.groups.map(g => `<h3 class="map-group" style="left:${g.x}px;top:${g.y}px;wid
       y: r.ch * z <= h - top - 24 ? (h - r.ch * z) / 2 - r.y * z : top - r.y * z
     };
   }
-  const flyTo = (id, animate = true) => { const r = byId[id]; if (r) { dismiss(); pz.set(viewOf(r), animate); } };
+  // Zoom out over the ground between and land on the area, so you see where you are going.
+  const flyTo = (id, animate = true) => { const r = byId[id]; if (r) { dismiss(); cancelHover(); if (animate) pz.swoop(viewOf(r)); else pz.set(viewOf(r)); } };
   const fitAll = animate => {
     const { w, h } = size(), z = fitZoom();
     loosen(z); pz.set({ z, x: (w - W * z) / 2, y: 16 + (h - 16 - foot() - H * z) / 2 }, animate);
   };
 
+  function cancelHover() { clearTimeout(hoverT); hoverT = 0; }
   function dismiss() { if (!hint.hidden) { hint.hidden = true; pref.set('map.hinted', true); } }
+  let flying = null, flyT = 0;
   const stepArea = d => {
-    const n = model.areas.length, at = model.byId[current]?.index ?? 0;
-    flyTo(model.areas[(at + d + n) % n].id);
+    const n = model.areas.length, at = model.byId[flying || current]?.index ?? 0;
+    flying = model.areas[(at + d + n) % n].id;
+    clearTimeout(flyT); flyT = setTimeout(() => { flying = null; }, 1700);
+    flyTo(flying);
   };
   // Registered before panzoom so that 0 fits the real map, not panzoom's widened bounds.
   const onKey = e => {
@@ -294,12 +305,44 @@ ${r.groups.map(g => `<h3 class="map-group" style="left:${g.x}px;top:${g.y}px;wid
   });
 
   stage.querySelector('.map-zoom').addEventListener('click', e => {
+    const st = e.target.closest('[data-step]');
+    if (st) return stepArea(+st.dataset.step);
     const b = e.target.closest('[data-zoom]');
     if (!b) return;
-    dismiss();
+    dismiss(); flying = null;
     if (b.dataset.zoom === 'fit') fitAll(true); else pz.zoomBy(b.dataset.zoom === 'in' ? 1.3 : 1 / 1.3);
   });
   stage.querySelector('.map-signs').addEventListener('click', e => { const b = e.target.closest('.map-sign'); if (b) flyTo(b.dataset.area); });
+
+  // Rest the pointer on a tile (or, far out, an area) for 1.5 seconds and the map eases in a little.
+  const HOVER_MS = 1500;
+  function hoverZoom() {
+    hoverT = 0;
+    if (!hoverEl || !hoverEl.isConnected || reducedMotion()) return;
+    const v = pz.view, a = hoverEl.getBoundingClientRect(), b = vp.getBoundingClientRect();
+    const nz = Math.min(1.6, v.z * (level === 'far' ? 1.2 : 1.25));
+    if (nz - v.z < 0.01) return;
+    const k = nz / v.z, cx = a.left + a.width / 2 - b.left, cy = a.top + a.height / 2 - b.top;
+    // Grow about the thing under the pointer, then wait for the pointer to move before doing it again.
+    pz.set({ z: nz, x: cx - (cx - v.x) * k, y: cy - (cy - v.y) * k }, true);
+    armed = false;
+  }
+  vp.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse' || e.buttons) return;
+    const el = e.target.closest(level === 'far' ? '.map-region' : '.map-tile');
+    if (el === hoverEl) return;
+    cancelHover(); hoverEl = el;
+    restAt = { x: e.clientX, y: e.clientY };
+    if (el && armed) hoverT = setTimeout(hoverZoom, HOVER_MS);
+  });
+  vp.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    if (!armed && Math.hypot(e.clientX - restAt.x, e.clientY - restAt.y) > 10) { armed = true; if (hoverEl && !hoverT) hoverT = setTimeout(hoverZoom, HOVER_MS); }
+    else if (armed && hoverT && Math.hypot(e.clientX - restAt.x, e.clientY - restAt.y) > 40) { cancelHover(); restAt = { x: e.clientX, y: e.clientY }; hoverT = setTimeout(hoverZoom, HOVER_MS); }
+  });
+  vp.addEventListener('pointerleave', () => { cancelHover(); hoverEl = null; });
+  vp.addEventListener('pointerdown', cancelHover);
+  vp.addEventListener('wheel', cancelHover, { passive: true });
 
   const miniEl = stage.querySelector('.map-mini');
   const jump = e => {
@@ -322,7 +365,7 @@ ${r.groups.map(g => `<h3 class="map-group" style="left:${g.x}px;top:${g.y}px;wid
 
   return () => {
     save();
-    clearTimeout(saveTimer); clearTimeout(drawTimer); clearTimeout(hintTimer);
+    clearTimeout(saveTimer); clearTimeout(drawTimer); clearTimeout(hintTimer); clearTimeout(hoverT); clearTimeout(flyT); clearTimeout(flyT);
     ro.disconnect();
     document.removeEventListener('keydown', onKey);
     pz.destroy();

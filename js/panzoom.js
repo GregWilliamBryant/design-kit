@@ -47,6 +47,26 @@ export function panzoom(viewport, content, opts = {}) {
     };
     anim = requestAnimationFrame(step);
   }
+  /** Glide to a view by zooming out over the ground between, then back in. Moves the centre in world space. */
+  function swoop(v, { ms } = {}) {
+    stop();
+    const w = viewport.clientWidth, hh = viewport.clientHeight;
+    const to = { z: clampZ(v.z ?? z), x: v.x ?? x, y: v.y ?? y };
+    if (reducedMotion()) { ({ x, y, z } = to); return apply(); }
+    const c0 = { x: (w / 2 - x) / z, y: (hh / 2 - y) / z }, c1 = { x: (w / 2 - to.x) / to.z, y: (hh / 2 - to.y) / to.z };
+    const lo = Math.min(z, to.z), dist = Math.hypot(c1.x - c0.x, c1.y - c0.y) * lo;
+    const l0 = Math.log(z), l1 = Math.log(to.z);
+    // The further the trip, the further out the camera rises (never past the zoom floor).
+    const dip = Math.min(Math.log(lo / min), Math.log(1 + 2.2 * Math.min(1.5, dist / Math.max(w, hh))));
+    const dur = ms ?? Math.min(1500, 650 + dist * 0.35), t0 = performance.now();
+    const step = t => {
+      const k = Math.max(0, Math.min(1, (t - t0) / dur)), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+      z = clampZ(Math.exp(l0 + (l1 - l0) * e - dip * Math.sin(Math.PI * k)));
+      x = w / 2 - (c0.x + (c1.x - c0.x) * e) * z; y = hh / 2 - (c0.y + (c1.y - c0.y) * e) * z;
+      apply(); if (k < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+  }
   function fit(rect = bounds, { pad = 64, animate = false, maxZ = 1 } = {}) {
     const w = viewport.clientWidth, hh = viewport.clientHeight;
     const nz = clampZ(Math.min(maxZ, (w - pad * 2) / rect.w, (hh - pad * 2) / rect.h));
@@ -122,7 +142,7 @@ export function panzoom(viewport, content, opts = {}) {
   apply();
 
   return {
-    set, fit, zoomBy, panBy,
+    set, swoop, fit, zoomBy, panBy,
     flyTo: (rect, o = {}) => fit(rect, { animate: true, ...o }),
     get view() { return { x, y, z }; },
     destroy() {
