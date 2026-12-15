@@ -46,3 +46,4 @@ The Bible describes these parts, but the original `bundle.css` has no class for 
 - "Skip to content" link.
 - "Both" mode stacks design above reference at 900px and below.
 - Agent kit: `tk-cell-action` (clickable table row), phone More button repeating Toolbar actions, Toolbar hidden on phones with no Primary, Back first in the Toolbar on desktop.
+- Scrollbar (`assets/css/scrollbar.css`, topic `scrollbar`): the spec only says the Canvas has no native bar. Thin `border-strong` thumb, no track, `text-muted` while the box is hovered, using standard `scrollbar-width` and `scrollbar-color` and existing tokens. Approve, or tell me the look you want.

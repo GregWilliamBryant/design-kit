@@ -777,6 +777,22 @@ Tokens: `text-secondary`, `space-12`, `space-4`, `border-subtle`, `accent`
 - Never: No second action and no illustration set.
 - Never: No "!" and no emoji.
 
+## Scrollbar
+
+Slim and quiet. A thin thumb, no track.
+
+Classes: `tk-panel`, `tk-row`
+
+Tokens: `border-strong`, `text-muted`
+
+- Do: Thin native bar. Thumb border-strong, no track fill.
+- Do: Pointer over the box: thumb text-muted.
+- Do: Use the browser's own bar, themed by tokens. Never draw a custom one on a list or panel.
+- Do: Overlays and sheets scroll the same way as the page.
+- Never: No track fill and no accent colour on a Scrollbar.
+- Never: Never hide it on a box that scrolls (Canvas excepted).
+- Never: Do not widen it, even on a big screen.
+
 ## Status badge
 
 Colour plus a word.

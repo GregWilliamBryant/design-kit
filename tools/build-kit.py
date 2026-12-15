@@ -48,6 +48,7 @@ def outputs():
     files = {
         "tokens.css": (css / "tokens.css").read_bytes(),
         "bundle.css": (css / "bundle.css").read_bytes(),
+        "scrollbar.css": (css / "scrollbar.css").read_bytes(),
         "tokens.json": (ROOT / "data/tokens.json").read_bytes(),
         "fonts.css": (css / "fonts.css").read_text(encoding="utf-8").replace("url(../fonts/", "url(fonts/").encode(),
         "rules.md": rules_md().encode(),

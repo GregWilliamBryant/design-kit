@@ -10,6 +10,7 @@ Load order: `fonts.css`, `tokens.css`, `bundle.css`, `layout.css`, then `<script
 |---|---|---|
 | `tokens.css` | Every colour, space, radius, size, shadow and type role | No |
 | `bundle.css` | The `tk-*` components from the spec | No |
+| `scrollbar.css` | The Scrollbar for every scrolling box | Yes, tokens only |
 | `layout.css` | Responsive App shell, Popover, Dialog, Sheet, Scrim, Tab bar, Table, Inspector, Empty state | Yes, tokens only |
 | `toolkit.js` | Theme, layers, Sheets, Dialog, Tooltip, Peek, Toast, Notice tray, Tabs | Yes |
 
@@ -223,6 +224,10 @@ Mono for hashes, numbers and durations. `tk-table--stack` turns each row into a 
 <div class="tk-empty"><p class="body">No builds yet. Push a commit to start one.</p><button class="tk-button tk-button--secondary">Connect repository</button></div>
 ```
 `body` text and one action.
+
+### Scrollbar
+
+Load `scrollbar.css` after `bundle.css`. Every scrolling box then gets the Toolkit Scrollbar with no class: a thin `border-strong` thumb, no track, `text-muted` while the pointer is over the box. Do not draw a custom one and do not hide it (the Canvas board is the exception: it uses a minimap).
 
 ### Right rail and Inspector
 

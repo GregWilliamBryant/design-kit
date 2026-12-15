@@ -19,7 +19,7 @@ SKIP_DIRS = {"node_modules", ".git", "vendor", "dist", "build"}
 TOKEN_FILES = {"tokens.css"}
 KIT = Path(__file__).resolve().parent.parent / "kit"
 VERBATIM = {"tokens.css", "bundle.css"}
-KIT_CSS = VERBATIM | {"layout.css", "fonts.css"}
+KIT_CSS = VERBATIM | {"layout.css", "fonts.css", "scrollbar.css"}
 
 NAMED_BLUES = r"blue|navy|royalblue|dodgerblue|cornflowerblue|steelblue|skyblue|deepskyblue|mediumblue|darkblue|lightblue|indigo|slateblue"
 BANNED_CLASS = {"card": "Panel", "cards": "Panels", "modal": "Dialog", "drawer": "Sheet or Nav menu",

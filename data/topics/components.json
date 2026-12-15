@@ -3625,5 +3625,68 @@
    "Notice tray",
    "Unread dot"
   ]
+ },
+ "scrollbar": {
+  "title": "Scrollbar",
+  "area": "content",
+  "layer": "Floor",
+  "short": "Slim and quiet. A thin thumb, no track.",
+  "description": "Every scrolling box uses the same Scrollbar: a slim thumb in border-strong with no track, so it never competes with the content. It brightens to text-muted while the pointer is over the box. The Canvas is the exception: it has no native bar and draws a minimap with position marks instead.",
+  "rules": [
+   "Thin native bar. Thumb border-strong, no track fill.",
+   "Pointer over the box: thumb text-muted.",
+   "Use the browser's own bar, themed by tokens. Never draw a custom one on a list or panel.",
+   "Overlays and sheets scroll the same way as the page."
+  ],
+  "dont": [
+   "No track fill and no accent colour on a Scrollbar.",
+   "Never hide it on a box that scrolls (Canvas excepted).",
+   "Do not widen it, even on a big screen."
+  ],
+  "tokens": [
+   "border-strong",
+   "text-muted"
+  ],
+  "classes": [
+   "tk-panel",
+   "tk-row"
+  ],
+  "mock": {
+   "bg": "floor",
+   "html": "<div class=\"tk-panel\" style=\"height:200px;overflow:auto;padding:var(--space-2);display:block\"><div class=\"sb-live\"><div class=\"tk-row\"><span>build-412</span><span class=\"tk-status\">Passed</span></div><div class=\"tk-row\"><span>build-411</span><span class=\"tk-status\">Passed</span></div><div class=\"tk-row\"><span>build-410</span><span class=\"tk-status\">Passed</span></div><div class=\"tk-row\"><span>build-409</span><span class=\"tk-status\">Passed</span></div><div class=\"tk-row\"><span>build-408</span><span class=\"tk-status\">Passed</span></div><div class=\"tk-row\"><span>build-407</span><span class=\"tk-status\">Passed</span></div><div class=\"tk-row\"><span>build-406</span><span class=\"tk-status\">Passed</span></div><div class=\"tk-row\"><span>build-405</span><span class=\"tk-status\">Passed</span></div><div class=\"tk-row\"><span>build-404</span><span class=\"tk-status\">Passed</span></div><div class=\"tk-row\"><span>build-403</span><span class=\"tk-status\">Passed</span></div><div class=\"tk-row\"><span>build-402</span><span class=\"tk-status\">Passed</span></div><div class=\"tk-row\"><span>build-401</span><span class=\"tk-status\">Passed</span></div></div></div>",
+   "pins": [
+    {
+     "sel": ".tk-panel",
+     "title": "Scrolls inside the box",
+     "text": "The bar belongs to the box that scrolls, and sits at its right edge."
+    }
+   ]
+  },
+  "variants": [
+   {
+    "label": "Rest",
+    "html": "<div style=\"box-sizing:border-box;width:320px;max-width:100%;\"><div style=\"display:flex;gap:var(--space-2);height:120px;border:1px solid var(--border-subtle);border-radius:var(--radius-lg);background:var(--surface-base);padding:var(--space-3)\"><div style=\"flex:1;display:grid;align-content:start;gap:var(--space-2)\"><span style=\"height:8px;border-radius:4px;background:var(--border-subtle)\"></span><span style=\"height:8px;width:70%;border-radius:4px;background:var(--border-subtle)\"></span><span style=\"height:8px;width:85%;border-radius:4px;background:var(--border-subtle)\"></span></div><div class=\"sb-bar\" style=\"width:12px;position:relative\"><span style=\"position:absolute;inset:6px 0 auto 0;height:48px;box-sizing:border-box;border:3px solid transparent;border-radius:var(--radius-full);background:var(--border-strong);background-clip:padding-box\"></span></div></div></div>",
+    "note": "border-strong."
+   },
+   {
+    "label": "Box hovered",
+    "html": "<div style=\"box-sizing:border-box;width:320px;max-width:100%;\"><div style=\"display:flex;gap:var(--space-2);height:120px;border:1px solid var(--border-subtle);border-radius:var(--radius-lg);background:var(--surface-base);padding:var(--space-3)\"><div style=\"flex:1;display:grid;align-content:start;gap:var(--space-2)\"><span style=\"height:8px;border-radius:4px;background:var(--border-subtle)\"></span><span style=\"height:8px;width:70%;border-radius:4px;background:var(--border-subtle)\"></span><span style=\"height:8px;width:85%;border-radius:4px;background:var(--border-subtle)\"></span></div><div class=\"sb-bar\" style=\"width:12px;position:relative\"><span style=\"position:absolute;inset:6px 0 auto 0;height:48px;box-sizing:border-box;border:3px solid transparent;border-radius:var(--radius-full);background:var(--text-muted);background-clip:padding-box\"></span></div></div></div>",
+    "note": "text-muted."
+   }
+  ],
+  "devices": {
+   "mobile": "Touch screens use the system's own overlay bar. Do not restyle it.",
+   "desktop": "Thin bar at the right edge of the box that scrolls."
+  },
+  "boards": [],
+  "related": [
+   "panel",
+   "row",
+   "canvas"
+  ],
+  "bible": "3.4",
+  "terms": [
+   "Scrollbar"
+  ]
  }
 }

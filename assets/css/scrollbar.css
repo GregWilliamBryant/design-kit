@@ -1,0 +1,5 @@
+/* Toolkit scrollbar. Slim and quiet: a border-strong thumb on no track, brighter while the pointer is over the box.
+   Standard properties only, so Chrome, Safari and Firefox match. Tokens only, no hex.
+   Load after tokens.css. Applies to every scrolling box; no class needed. */
+* { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+*:hover { scrollbar-color: var(--text-muted) transparent; }
