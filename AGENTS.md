@@ -2,6 +2,7 @@
 
 - Project intent and roadmap: [docs/project/design.md](docs/project/design.md)
 - Engineering standards: [docs/standards/](docs/standards/) (contracts and working rules: [architecture.md](docs/standards/architecture.md))
+- Serving, changing the style, adding topics and boards: [docs/standards/handbook-workflows.md](docs/standards/handbook-workflows.md)
 - Agentic project standards (full text): [docs/standards/agentic-project-standards.md](docs/standards/agentic-project-standards.md)
 - Agent guidance: [docs/agents/](docs/agents/)
 - Autonomous delivery: [docs/agents/autonomous-loop.md](docs/agents/autonomous-loop.md)
