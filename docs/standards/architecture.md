@@ -10,7 +10,7 @@ index.html                shell (Title bar, Side rail, contents panel, main, ref
 assets/css/tokens.css bundle.css board.css   verbatim from the spec. NEVER edit.
 assets/css/handbook.css   shell; assets/css/views/<view>.css  one per view
 boards/*.html             15 Canvas boards, verbatim
-data/tokens.json canvas.json callouts.json   from the companion pack
+data/tokens.json canvas.json callouts.json   originally from the companion pack
 data/map.json             category hierarchy: areas > groups > (optional sets, `sub`) > topic slugs; `topics` stays the whole group
 data/topics/*.json        topic content (schema below)
 js/main.js router.js store.js ui.js icons.js panzoom.js
@@ -59,7 +59,3 @@ search.js also exports `openSearch(initial?)`.
 Tokens only (no hex outside tokens.css). No blue accent. One Primary button per view. Keycap only on pressable buttons. Status is colour plus word.
 Sentence case, British English, verb-first buttons, no emoji. Weights 400/500/600. Keyboard operable, visible focus, respect reduced motion.
 Works at 390px, 1080p, ultrawide, 4K, in Night and Day. Escape text from data before putting it in HTML (`esc` in ui.js).
-
-## Testing
-Server: already running on http://127.0.0.1:8791 (start with `python3 -m http.server 8791 -d <repo>` if not).
-Screenshots and console errors: `cd <scratchpad>/e2e && node shot.mjs '#/map' /abs/out.png 1440x900 dark "optional js"`. Name your PNGs with your own prefix.

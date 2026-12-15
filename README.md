@@ -27,7 +27,7 @@ Keys: `/` search, `B` Style Bible, `T` Night or Day, `E` Explore, `S` Both, `R` 
 
 ## Build an app with it
 
-Tell your agent: "Build this web app using the design language in <path to this repo>. Read AGENTS.md there first." `#/agents` has a longer prompt to copy. Check the result with `python3 tools/check-app.py <app folder>`.
+Tell your agent: "Build this web app using the design language in <path to this repo>. Read docs/agents/build-an-app.md there first." `#/agents` has a longer prompt to copy. Check the result with `python3 tools/check-app.py <app folder>`.
 
 ## Change the style
 
@@ -47,7 +47,7 @@ The Bible is the written rule, so update it with every decision (spec 7.4).
 
 ## Add a topic
 
-1. Add an entry to a file in `data/topics/` (schema in `ARCHITECTURE.md`). A new file must also be listed in `data/topics/index.json`.
+1. Add an entry to a file in `data/topics/` (schema in `docs/standards/architecture.md`). A new file must also be listed in `data/topics/index.json`.
 2. Put its slug in a group in `data/map.json`.
 3. Run `python3 tools/build-kit.py` to refresh `kit/rules.md`.
 
@@ -63,9 +63,11 @@ The Bible is the written rule, so update it with every decision (spec 7.4).
 
 ```
 index.html            Handbook shell
-AGENTS.md             entry point for agents building apps
+AGENTS.md             agent guide for working on this repo (index)
+docs/agents/          build-an-app.md: entry point for agents building apps
+docs/standards/       architecture.md and the agentic project standards
+docs/project/         design.md
 ADDITIONS.md          Handbook-only patterns awaiting approval
-ARCHITECTURE.md       contracts for working on the Handbook
 bible/bible.md        the spec (source of truth)
 kit/                  self-contained starter to copy into a new project
 tools/                build-kit.py, tokens-to-css.py, check-app.py
@@ -74,5 +76,4 @@ assets/fonts/         self-hosted fonts and their licences
 boards/               the 15 Canvas boards
 data/                 tokens, canvas, callouts, map, topics
 js/                   shell, router, views
-staged/               the untouched source material
 ```

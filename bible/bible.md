@@ -127,6 +127,10 @@ Work in the phases in Part 5.12 and stop after each phase to show me. Do not inv
 - Forms, data tables beyond the plain Table, empty and loading states, motion detail.
 - Whether `prose` uses a serif.
 - The Handbook's own Signature colour. This brief proposes `signature-mauve` (never blue). Confirm with the owner.
+- Which Signature colour each app built in the language uses (one per app: `signature-mauve`, `-teal`, `-pink` or `-blue`).
+- What the phone Title bar shows in an app without projects, and where Back sits on desktop.
+- Whether 28px controls are also for secondary Toolbar actions (this file says both).
+- Anything else this file does not say: ask the owner, and list it in your delivery report.
 # PART 2: THE STYLE BIBLE
 
 Authoritative rules. Canvas > Night > original Toolkit. Numbers are exact. Never hard-code a hex value in an app: use tokens. Every colour token has both a Night (dark) and a Day (light) value.

@@ -3,7 +3,7 @@ import { loadText, pref } from '../store.js';
 import { esc, copy } from '../ui.js';
 
 const FILES = [
-  ['AGENTS.md', 'The single entry point an agent reads first.'],
+  ['docs/agents/build-an-app.md', 'The single entry point an agent reads first.'],
   ['kit/index.html', 'Starter App shell, desktop to phone.'],
   ['kit/components.md', 'Exact markup and behaviour of every component.'],
   ['kit/rules.md', 'Do and never lists, generated from the topics.'],
@@ -18,9 +18,9 @@ const FILES = [
 
 const prompt = path => `Build this web app using the Toolkit design language in ${path}.
 
-Read ${path}/AGENTS.md first and follow it. Copy ${path}/kit/ into the project and start from its index.html. Use tk-* classes and tokens only, and the Toolkit words for every part. Do not invent style: if the spec is silent, ask me.
+Read ${path}/docs/agents/build-an-app.md first and follow it. Copy ${path}/kit/ into the project and start from its index.html. Use tk-* classes and tokens only, and the Toolkit words for every part. Do not invent style: if the spec is silent, ask me.
 
-Before you finish, run python3 ${path}/tools/check-app.py <app folder> until it reports 0 errors, and look at the app at 390px and 1920x1080 in Night and Day. Then work through the checklist in AGENTS.md and tell me anything you could not meet.
+Before you finish, run python3 ${path}/tools/check-app.py <app folder> until it reports 0 errors, and look at the app at 390px and 1920x1080 in Night and Day. Then work through the checklist in docs/agents/build-an-app.md and tell me anything you could not meet.
 
 The app: <describe what it does, who uses it, its Signature colour (mauve, teal, pink or blue)>.`;
 
@@ -33,7 +33,7 @@ export default {
     const shown = () => path.trim().replace(/\/+$/, '') || '<path to design-kit>';
     el.innerHTML = `<div class="hb-page ag">
       <p class="hb-kicker">For agents</p><h1 class="hb-h1">Build with this design language</h1>
-      <p class="hb-lead">Point a coding agent at this repo. It reads <b>AGENTS.md</b>, copies the kit and checks its own work.</p>
+      <p class="hb-lead">Point a coding agent at this repo. It reads <b>docs/agents/build-an-app.md</b>, copies the kit and checks its own work.</p>
 
       <h2 class="hb-h2">1. Copy the prompt</h2>
       <label class="tk-field ag-path"><span>Where this repo is on your machine</span><input class="tk-input" data-path placeholder="/path/to/design-kit" value="${esc(path)}"></label>
@@ -103,9 +103,9 @@ export default {
     });
 
     try {
-      $('[data-checks]').innerHTML = checklist(await loadText('AGENTS.md')).map(item => `<li class="body">${inline(item)}</li>`).join('');
+      $('[data-checks]').innerHTML = checklist(await loadText('docs/agents/build-an-app.md')).map(item => `<li class="body">${inline(item)}</li>`).join('');
     } catch {
-      $('[data-checks]').innerHTML = '<li class="body">Could not load the checklist. Read AGENTS.md.</li>';
+      $('[data-checks]').innerHTML = '<li class="body">Could not load the checklist. Read docs/agents/build-an-app.md.</li>';
     }
     ctx.status(`${FILES.length} files`);
     return () => { sizes.disconnect(); themes.disconnect(); };
