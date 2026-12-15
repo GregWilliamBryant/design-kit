@@ -2,7 +2,7 @@
  * The Bible as data: loads bible/bible.md, splits it into Reference pages at runtime and
  * maps section numbers ("2.7", "3.1", "F.1", "App. A", "3 (01)") to routes.
  */
-import { loadText } from './store.js';
+import { loadText, loadTopics } from './store.js';
 import { openFence, closesFence, slugify, plain } from './md.js';
 
 export const BIBLE_URL = 'bible/bible.md';
@@ -22,6 +22,7 @@ export const PAGES = [
   page('floating-layers', 'Floating layers', 'Style Bible', 'What goes where and from which edge.', ['2.10']),
   page('writing', 'Writing rules', 'Style Bible', 'British English, sentence case, verb-first.', ['2.11']),
   page('icons', 'Iconography', 'Style Bible', 'Outline icons at 1.5px stroke.', ['2.12']),
+  page('scrollbar', 'Scrollbar (added)', 'Style Bible', 'Slim thumb, no track. Added by the Handbook, awaiting approval.', ['add-scrollbar']),
   page('do-and-dont', 'Do and don’t', 'Style Bible', 'The rules in one breath.', ['2.13']),
   page('vocabulary', 'Vocabulary and components', 'Vocabulary', 'All 23 items, each with a live mock.', ['3.0', '3.1', '3.2', '3.3', '3.4']),
   page('screens', 'Canvas and screens', 'Screens', 'The Landscape layout and every screen with its callouts.', ['4.1', '4.2', '4.3', '4.4', '4.5', '4.6']),
@@ -65,7 +66,41 @@ export function sectionHref(value) {
   return p.nums[0] === num || !num.includes('.') ? `#/bible/${p.slug}` : `#/bible/${p.slug}/${anchorFor(num)}`;
 }
 
-function parse(raw) {
+/** The spec has no Scrollbar section. This page is written from the Scrollbar topic and the shared stylesheet, and says so. */
+function scrollbarSection(t, css) {
+  const list = a => (a || []).map(x => `- ${x}`).join('\n');
+  const md = `## Scrollbar
+
+> Added by the Handbook. It is not in the master spec yet and waits for the owner's approval (see ADDITIONS.md).
+
+${t.description}
+
+### Do
+
+${list(t.rules)}
+
+### Don't
+
+${list(t.dont)}
+
+### Tokens
+
+${(t.tokens || []).map(x => '`' + x + '`').join(', ')}
+
+### Stylesheet
+
+Load \`scrollbar.css\` after \`tokens.css\`. No class is needed.
+
+\`\`\`css
+${css.trim()}
+\`\`\`
+
+[See it live in Explore](#/topic/scrollbar)
+`;
+  return { num: 'add-scrollbar', part: 2, title: 'Scrollbar', lines: md.split('\n') };
+}
+
+function parse(raw, extra = []) {
   const lines = raw.split('\n');
   const sections = [];
   let part = 0, mark = null, cur = { num: null, part: 0, title: '', lines: [] }, partIntro = [];
@@ -87,6 +122,7 @@ function parse(raw) {
     cur.lines.push(line);
   }
   push();
+  sections.push(...extra);
 
   const pages = {};
   for (const s of sections) {
@@ -109,7 +145,9 @@ function parse(raw) {
 
 let cached;
 export function loadBible() {
-  cached ??= loadText(BIBLE_URL).then(parse).catch(e => { cached = null; throw e; });
+  cached ??= Promise.all([loadText(BIBLE_URL), loadTopics().catch(() => ({})), loadText('assets/css/scrollbar.css').catch(() => '')])
+    .then(([raw, topics, css]) => parse(raw, topics.scrollbar ? [scrollbarSection(topics.scrollbar, css)] : []))
+    .catch(e => { cached = null; throw e; });
   return cached;
 }
 

@@ -122,7 +122,7 @@ function renderSectionBody(section, data, opts, { hideTitle = false } = {}) {
   return html;
 }
 
-const pageTitle = p => p.sections.length === 1 && p.sections[0].num && !p.sections[0].num.startsWith('app-')
+const pageTitle = p => p.sections.length === 1 && p.sections[0].num && /^\d/.test(p.sections[0].num)
   ? `${p.sections[0].num} ${p.title}` : p.title;
 
 function prevNext(slug) {
@@ -269,7 +269,7 @@ export async function renderSection(el, value) {
   }
   const opts = mdOptions(data, { prefix: 'pane-', pageSlug: p.slug });
   const shown = section ? [section] : data.bible.pages[p.slug]?.sections.slice(0, 1) || [];
-  const title = section ? `${section.num.startsWith('app-') ? '' : section.num + ' '}${section.title.replace(/\s*\(board:.*\)$/, '')}` : p.title;
+  const title = section ? `${/^\d/.test(section.num) ? section.num + ' ' : ''}${section.title.replace(/\s*\(board:.*\)$/, '')}` : p.title;
   const head = section ? opts.heading(2, section.lines.find(l => l.startsWith('## '))?.slice(3) || title).extra : '';
   const bodies = shown.map(s => {
     const at = s.lines.findIndex(l => l.startsWith('## '));
