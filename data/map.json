@@ -1,0 +1,256 @@
+{
+ "areas": [
+  {
+   "id": "start",
+   "title": "Start here",
+   "short": "What Toolkit is and its rules.",
+   "groups": [
+    {
+     "title": "Orientation",
+     "topics": [
+      "start-here",
+      "principles",
+      "do-and-dont",
+      "writing"
+     ]
+    },
+    {
+     "title": "Record",
+     "topics": [
+      "history",
+      "changelog"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foundations",
+   "title": "Foundations",
+   "short": "Colour, depth, light, type, space.",
+   "groups": [
+    {
+     "title": "Colour",
+     "topics": [
+      "colour",
+      "surfaces",
+      "ink",
+      "ember",
+      "signal",
+      "signatures",
+      "lines",
+      "themes",
+      "tokens"
+     ]
+    },
+    {
+     "title": "Night words",
+     "topics": [
+      "depth",
+      "depth-layers",
+      "edge-light",
+      "ember-term",
+      "ember-glow",
+      "signal-term",
+      "ink-term"
+     ]
+    },
+    {
+     "title": "Type",
+     "topics": [
+      "type",
+      "type-title-lg",
+      "type-title",
+      "type-heading",
+      "type-prose",
+      "type-body",
+      "type-control",
+      "type-notice",
+      "type-label",
+      "type-caption",
+      "type-code",
+      "type-code-sm"
+     ]
+    },
+    {
+     "title": "Shape",
+     "topics": [
+      "space",
+      "radius",
+      "sizes",
+      "shadows-glows",
+      "icons"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buttons",
+   "title": "Buttons and keys",
+   "short": "Pressable things and their states.",
+   "groups": [
+    {
+     "title": "Buttons",
+     "topics": [
+      "button-primary",
+      "button-secondary",
+      "button-ghost",
+      "button-danger",
+      "button-confirm",
+      "button-icon"
+     ]
+    },
+    {
+     "title": "Keys and states",
+     "topics": [
+      "keycap-edge",
+      "kbd",
+      "keys-and-signals",
+      "states-and-focus"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "content",
+   "title": "Inputs and content",
+   "short": "What sits on the Floor.",
+   "groups": [
+    {
+     "title": "Input",
+     "topics": [
+      "field-input"
+     ]
+    },
+    {
+     "title": "Containers",
+     "topics": [
+      "panel",
+      "row",
+      "table",
+      "tabs",
+      "code-block",
+      "empty-state"
+     ]
+    },
+    {
+     "title": "Status",
+     "topics": [
+      "status-badge"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regions",
+   "title": "App regions",
+   "short": "The App shell, part by part.",
+   "groups": [
+    {
+     "title": "Frame",
+     "topics": [
+      "title-bar",
+      "toolbar",
+      "side-rail",
+      "status-bar",
+      "tab-bar"
+     ]
+    },
+    {
+     "title": "Work",
+     "topics": [
+      "canvas",
+      "tool-window",
+      "right-rail-and-inspector"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "floating",
+   "title": "Floating layers and feedback",
+   "short": "What floats, rolls up or tells you.",
+   "groups": [
+    {
+     "title": "Menus",
+     "topics": [
+      "floating-layers",
+      "nav-menu",
+      "action-menu",
+      "switcher",
+      "popover"
+     ]
+    },
+    {
+     "title": "Hover and block",
+     "topics": [
+      "tooltip-and-peek",
+      "dialog",
+      "scrim"
+     ]
+    },
+    {
+     "title": "Feedback",
+     "topics": [
+      "toast-and-banner",
+      "notice-tray"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "layouts",
+   "title": "Screen layouts",
+   "short": "Phone, web, desktop, ultrawide, 4K.",
+   "groups": [
+    {
+     "title": "Devices",
+     "topics": [
+      "layout-and-touch",
+      "layout-mobile",
+      "layout-web",
+      "layout-desktop",
+      "layout-ultrawide",
+      "layout-4k"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boards",
+   "title": "Boards",
+   "short": "The 15 Canvas boards.",
+   "groups": [
+    {
+     "title": "Language",
+     "topics": [
+      "board-Main",
+      "board-Type",
+      "board-Keys",
+      "board-Themes"
+     ]
+    },
+    {
+     "title": "Vocabulary",
+     "topics": [
+      "board-VocabNightTerms",
+      "board-VocabAppRegions",
+      "board-VocabLayers"
+     ]
+    },
+    {
+     "title": "Screens",
+     "topics": [
+      "board-Phone1Builds",
+      "board-Phone2Detail",
+      "board-Phone3Notices",
+      "board-Desk1080Workspace",
+      "board-Desk1080Layers",
+      "board-Ultrawide",
+      "board-UHD4KOverview",
+      "board-UHD4KSplit"
+     ]
+    }
+   ]
+  }
+ ]
+}

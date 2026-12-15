@@ -1,0 +1,116 @@
+/* Toolkit Night — generated from tokens.json */
+:root, [data-theme="dark"] {
+  --surface-base: #1f1b19;
+  --surface-chrome: #181513;
+  --surface-sunken: #120f0e;
+  --surface-raised: #29231f;
+  --surface-hover: #2f2824;
+  --border-subtle: #352e2a;
+  --border-strong: #857769;
+  --text-primary: #ede3d9;
+  --text-secondary: #d2c5b8;
+  --text-muted: #b8aa9c;
+  --text-disabled: #6e6259;
+  --accent: #fa9d5f;
+  --accent-hover: #fcb17f;
+  --accent-edge: #b85c22;
+  --on-accent: #1a120d;
+  --accent-strong: #fa9d5f;
+  --accent-text: #fa9d5f;
+  --accent-subtle: #40291b;
+  --focus-ring: var(--accent-strong);
+  --success-fg: #a6e3a1;
+  --success-subtle: #21301f;
+  --attention-fg: #f9e2af;
+  --attention-subtle: #363019;
+  --danger-fg: #f38ba8;
+  --danger-subtle: #3d2328;
+  --danger: #f38ba8;
+  --on-danger: #120f0e;
+  --done-fg: #cba6f7;
+  --done-subtle: #30263d;
+  --neutral-subtle: #2f2824;
+  --signature-mauve: #cba6f7;
+  --signature-teal: #94e2d5;
+  --signature-pink: #f5c2e7;
+  --signature-blue: #89b4fa;
+  --edge-light: inset 0 1px 0 rgba(255, 240, 225, 0.07);
+  --glow-ember: 0 0 0 1px rgba(250, 157, 95, 0.55), 0 0 18px rgba(250, 157, 95, 0.35);
+  --glow-signal: 0 0 12px rgba(166, 227, 161, 0.35);
+  --shadow-popover: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(237, 227, 217, 0.08);
+}
+[data-theme="light"] {
+  --surface-base: #f6f1ea;
+  --surface-chrome: #eee7dd;
+  --surface-sunken: #e5dccf;
+  --surface-raised: #fcfaf6;
+  --surface-hover: #e9e1d5;
+  --border-subtle: #d9cfc1;
+  --border-strong: #827365;
+  --text-primary: #4a3e35;
+  --text-secondary: #5c4f44;
+  --text-muted: #665848;
+  --text-disabled: #a3968a;
+  --accent: #f28a4a;
+  --accent-hover: #f59c63;
+  --accent-edge: #b9500e;
+  --on-accent: #2a1b12;
+  --accent-strong: #b9500e;
+  --accent-text: #9c440c;
+  --accent-subtle: #f9dcc6;
+  --focus-ring: var(--accent-strong);
+  --success-fg: #246518;
+  --success-subtle: #d9ebcf;
+  --attention-fg: #6e5200;
+  --attention-subtle: #f1e6bd;
+  --danger-fg: #b80d32;
+  --danger-subtle: #f6d6d9;
+  --danger: #c40e35;
+  --on-danger: #ffffff;
+  --done-fg: #7429d6;
+  --done-subtle: #e9dcf7;
+  --neutral-subtle: #e5dccf;
+  --signature-mauve: #8839ef;
+  --signature-teal: #127c82;
+  --signature-pink: #b6458f;
+  --signature-blue: #1e66f5;
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --glow-ember: 0 0 0 1px rgba(185, 80, 14, 0.5);
+  --glow-signal: 0 0 0 1px rgba(36, 101, 24, 0.4);
+  --shadow-popover: 0 4px 16px rgba(74, 62, 53, 0.16), 0 0 0 1px rgba(74, 62, 53, 0.08);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 999px;
+  --size-control-sm: 28px;
+  --size-control: 36px;
+  --size-control-lg: 44px;
+  --size-titlebar: 48px;
+  --size-toolbar: 52px;
+  --size-statusbar: 28px;
+  --size-rail: 56px;
+  --size-sidebar: 280px;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.title-lg { font-family: var(--font-sans); font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -0.01em; }
+.title { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 600; }
+.heading { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 600; }
+.prose { font-family: var(--font-sans); font-size: 17px; line-height: 28px; font-weight: 400; }
+.body { font-family: var(--font-sans); font-size: 15px; line-height: 24px; font-weight: 400; }
+.control { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; }
+.notice { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 500; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.02em; }
+.code { font-family: var(--font-mono); font-size: 14px; line-height: 22px; font-weight: 400; }
+.code-sm { font-family: var(--font-mono); font-size: 13px; line-height: 18px; font-weight: 400; }

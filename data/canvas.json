@@ -1,0 +1,190 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-11T21:06:57Z"
+ },
+ "title": "Toolkit Canvas",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 1200,
+   "h": 1120,
+   "title": "Language \u00b7 Colour"
+  },
+  "Type.dc.html": {
+   "x": 1280,
+   "y": 300,
+   "w": 1200,
+   "h": 880,
+   "title": "Language \u00b7 Type"
+  },
+  "Keys.dc.html": {
+   "x": 2560,
+   "y": 300,
+   "w": 1200,
+   "h": 1000,
+   "title": "Language \u00b7 Keys and signals"
+  },
+  "Themes.dc.html": {
+   "x": 3840,
+   "y": 300,
+   "w": 1200,
+   "h": 640,
+   "title": "Language \u00b7 Themes"
+  },
+  "VocabNightTerms.dc.html": {
+   "x": 0,
+   "y": 1960,
+   "w": 1944,
+   "h": 1056,
+   "title": "Vocabulary \u00b7 Night terms"
+  },
+  "VocabAppRegions.dc.html": {
+   "x": 2024,
+   "y": 1960,
+   "w": 1944,
+   "h": 1096,
+   "title": "Vocabulary \u00b7 App regions"
+  },
+  "VocabLayers.dc.html": {
+   "x": 4048,
+   "y": 1960,
+   "w": 1944,
+   "h": 1376,
+   "title": "Vocabulary \u00b7 Layers and feedback"
+  },
+  "Phone1Builds.dc.html": {
+   "x": 0,
+   "y": 3876,
+   "w": 1206,
+   "h": 1036,
+   "title": "Phone \u00b7 Builds list"
+  },
+  "Phone2Detail.dc.html": {
+   "x": 1286,
+   "y": 3876,
+   "w": 1206,
+   "h": 1036,
+   "title": "Phone \u00b7 Build detail with Action sheet"
+  },
+  "Phone3Notices.dc.html": {
+   "x": 2572,
+   "y": 3876,
+   "w": 1206,
+   "h": 1036,
+   "title": "Phone \u00b7 Notice tray"
+  },
+  "Desk1080Workspace.dc.html": {
+   "x": 0,
+   "y": 5452,
+   "w": 2858,
+   "h": 1300,
+   "title": "1080p \u00b7 Workspace"
+  },
+  "Desk1080Layers.dc.html": {
+   "x": 2938,
+   "y": 5452,
+   "w": 2858,
+   "h": 1300,
+   "title": "1080p \u00b7 Floating layers"
+  },
+  "Ultrawide.dc.html": {
+   "x": 0,
+   "y": 7292,
+   "w": 4664,
+   "h": 1728,
+   "title": "Ultrawide \u00b7 Pipeline"
+  },
+  "UHD4KOverview.dc.html": {
+   "x": 0,
+   "y": 9560,
+   "w": 5472,
+   "h": 2544,
+   "title": "4K \u00b7 Overview"
+  },
+  "UHD4KSplit.dc.html": {
+   "x": 5552,
+   "y": 9560,
+   "w": 5472,
+   "h": 2544,
+   "title": "4K \u00b7 Split canvas"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Type.dc.html",
+  "Keys.dc.html",
+  "Themes.dc.html",
+  "VocabNightTerms.dc.html",
+  "VocabAppRegions.dc.html",
+  "VocabLayers.dc.html",
+  "Phone1Builds.dc.html",
+  "Phone2Detail.dc.html",
+  "Phone3Notices.dc.html",
+  "Desk1080Workspace.dc.html",
+  "Desk1080Layers.dc.html",
+  "Ultrawide.dc.html",
+  "UHD4KOverview.dc.html",
+  "UHD4KSplit.dc.html"
+ ],
+ "notes": {
+  "t_Language": {
+   "x": 0,
+   "y": 0,
+   "text": "Language",
+   "kind": "title1",
+   "maxW": 5040
+  },
+  "t_Vocabulary": {
+   "x": 0,
+   "y": 1660,
+   "text": "Vocabulary",
+   "kind": "title1",
+   "maxW": 5992
+  },
+  "t_Phone390844": {
+   "x": 0,
+   "y": 3576,
+   "text": "Phone \u00b7 390 \u00d7 844",
+   "kind": "title1",
+   "maxW": 3778
+  },
+  "t_1080p19201080": {
+   "x": 0,
+   "y": 5152,
+   "text": "1080p \u00b7 1920 \u00d7 1080",
+   "kind": "title1",
+   "maxW": 5796
+  },
+  "t_4K38402160": {
+   "x": 0,
+   "y": 9260,
+   "text": "4K \u00b7 3840 \u00d7 2160",
+   "kind": "title1",
+   "maxW": 11024
+  },
+  "howto": {
+   "x": -880,
+   "y": 300,
+   "w": 760,
+   "fill": "orange",
+   "size": "m",
+   "text": "How to read this canvas: drag to pan, pinch or scroll to zoom. Rows go Language, Vocabulary, then Screens at phone, 1080p, ultrawide and 4K. On every screen, numbered pins match the cards beside it. Each card names the Vocabulary term, its layer, and its tokens."
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Toolkit Night",
+   "namespace": "toolkit-night",
+   "artifact": "https://claude.ai/artifact/7rkSKcrzFJGNXWP44jvJxH",
+   "version": "1797021973-aa74",
+   "copiedAt": "2026-12-11T21:06:57Z"
+  }
+ ]
+}

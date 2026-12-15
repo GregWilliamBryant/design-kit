@@ -1,0 +1,1438 @@
+{
+  "layout-and-touch": {
+    "title": "Layout and touch",
+    "area": "layouts",
+    "layer": null,
+    "short": "One App shell. Touch below 640px, more columns above.",
+    "description": "Every app uses the same App shell. Under 640px it switches to touch rules. On wide screens it gains columns and panes while controls stay the same size.",
+    "rules": [
+      "Build the shell top to bottom: Title bar 48, Toolbar 52, then the columns, Status bar 28.",
+      "Under 640px use the Tab bar, Sheets and 44px controls.",
+      "On wide screens add columns and panes.",
+      "Keep prose on the Canvas at 70ch or less."
+    ],
+    "dont": [
+      "Never scale controls up on a wide screen.",
+      "Never invent a breakpoint the spec does not give; ask the owner."
+    ],
+    "tokens": [
+      "size-titlebar",
+      "size-toolbar",
+      "size-rail",
+      "size-sidebar",
+      "size-statusbar",
+      "size-control",
+      "size-control-lg"
+    ],
+    "classes": [
+      "tk-app-shell",
+      "tk-title-bar",
+      "tk-toolbar",
+      "tk-side-rail",
+      "tk-tool-window",
+      "tk-canvas",
+      "tk-right-rail",
+      "tk-status-bar"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div class=\"m-shell\" style=\"display:grid;gap:2px;width:100%;max-width:440px;grid-template-rows:auto auto 180px auto\"><div class=\"m-title caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Title bar 48</div><div class=\"m-tool caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Toolbar 52</div><div style=\"display:grid;gap:2px;grid-template-columns:24px 70px minmax(0,1fr) 24px;min-height:0\"><div class=\"m-rail caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Side rail 56</div><div class=\"m-tw caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;background:var(--surface-base);writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Tool window 280</div><div class=\"m-canvas\" style=\"display:grid;gap:3px;align-content:start;padding:4px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);min-width:0;overflow:hidden\"><span class=\"caption muted\">Canvas</span><div class=\"m-panels\" style=\"display:grid;gap:2px;grid-template-columns:repeat(3,minmax(0,1fr))\"><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div></div><div class=\"\" style=\"height:70px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div></div><div class=\"m-rr caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Right rail 56</div></div><div class=\"m-status caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Status bar 28</div></div>",
+      "pins": [
+        {
+          "sel": ".m-title",
+          "title": "Title bar",
+          "text": "48px, and 56px on touch."
+        },
+        {
+          "sel": ".m-rail",
+          "title": "Side rail",
+          "text": "56px. Under 640px it becomes a bottom Tab bar."
+        },
+        {
+          "sel": ".m-tw",
+          "title": "Tool window",
+          "text": "280px. On touch it opens as a Sheet."
+        },
+        {
+          "sel": ".m-canvas",
+          "title": "Canvas",
+          "text": "Wide screens add columns here. Prose stops at 70ch."
+        },
+        {
+          "sel": ".m-rr",
+          "title": "Right rail",
+          "text": "56px, optional. On touch its icons move into the Title bar."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "Under 640px: Title bar 56, rows 72, controls 44, bottom Tab bar (64px, four items at most), Sheets.",
+      "web": "A browser window follows the width rules: under 640px touch rules; wider adds columns, never bigger controls. Tablet and 640 to 1280px: Not decided yet.",
+      "desktop": "Full App shell, 36px controls.",
+      "ultrawide": "Add columns and panes. Tool window stays narrow; the Inspector docks.",
+      "4k": "Same sizes at 100% scale. More columns and rows, never bigger controls."
+    },
+    "boards": [
+      "Desk1080Workspace",
+      "Phone1Builds",
+      "Ultrawide"
+    ],
+    "related": [
+      "layout-mobile",
+      "layout-web",
+      "layout-desktop",
+      "layout-ultrawide",
+      "layout-4k",
+      "side-rail",
+      "tab-bar"
+    ],
+    "bible": "2.9"
+  },
+  "layout-mobile": {
+    "title": "Phone layout",
+    "area": "layouts",
+    "layer": null,
+    "short": "Under 640px: rows, a Tab bar and Sheets.",
+    "description": "On a phone the shell becomes one column. The Side rail drops to a bottom Tab bar and everything that floated opens as a Sheet. The example screens are 390 by 844.",
+    "rules": [
+      "Title bar 56, rows 72, controls 44.",
+      "Make the large Primary full width.",
+      "Tab bar 64px with at most four items.",
+      "Open the Tool window, Inspector and Nav menu as Sheets.",
+      "Show the Action menu as a bottom sheet: radius 16, 48px rows, Danger last in red after a divider.",
+      "Move Right rail icons into the Title bar.",
+      "Let the Notice tray fill 80% of the height with a drag handle, over a Scrim of Void at 62%."
+    ],
+    "dont": [
+      "Never show Tooltips or Peeks; a tap opens the Inspector.",
+      "Never show Kbd shortcuts in the bottom sheet.",
+      "Never put more than four items in the Tab bar."
+    ],
+    "tokens": [
+      "size-control-lg",
+      "surface-chrome"
+    ],
+    "classes": [
+      "tk-title-bar",
+      "tk-button--lg",
+      "tk-tabs",
+      "tk-notice-tray",
+      "tk-action-menu"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div style=\"width:100%;max-width:220px;margin:0 auto;display:grid;gap:2px;border:1px solid var(--border-strong);border-radius:20px;padding:8px;background:var(--surface-base)\"><div class=\"m-title caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Title bar 56</div><div class=\"m-row\" style=\"display:flex;justify-content:space-between;align-items:center;height:40px;border-bottom:1px solid var(--border-subtle)\"><span class=\"caption\">main · #412</span><span class=\"tk-status tk-status--success\">Passing</span></div><div class=\"m-row\" style=\"display:flex;justify-content:space-between;align-items:center;height:40px;border-bottom:1px solid var(--border-subtle)\"><span class=\"caption\">main · #412</span><span class=\"tk-status tk-status--success\">Passing</span></div><div class=\"m-row\" style=\"display:flex;justify-content:space-between;align-items:center;height:40px;border-bottom:1px solid var(--border-subtle)\"><span class=\"caption\">main · #412</span><span class=\"tk-status tk-status--success\">Passing</span></div><button class=\"tk-button tk-button--primary tk-button--lg m-primary\" style=\"width:100%\">New build</button><div class=\"m-tabbar caption\" style=\"display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:8px 0;background:var(--surface-chrome);color:var(--text-secondary)\"><span>Builds</span><span>Search</span><span>Notices</span><span>Settings</span></div></div>",
+      "pins": [
+        {
+          "sel": ".m-title",
+          "title": "Title bar",
+          "text": "56px on touch: App mark, project, bell."
+        },
+        {
+          "sel": ".m-row",
+          "title": "Row",
+          "text": "72px tall for thumbs. Status sits right, with a word."
+        },
+        {
+          "sel": ".m-primary",
+          "title": "Primary, large",
+          "text": "44px, full width, one per screen. The ledge stays."
+        },
+        {
+          "sel": ".m-tabbar",
+          "title": "Tab bar",
+          "text": "The Side rail drops to the bottom. 64px, four items at most."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "Under 640px: Title bar 56, rows 72, controls 44, bottom Tab bar (64px, four items at most), Sheets.",
+      "web": "The same rules apply in any browser window under 640px.",
+      "desktop": "Not used. The App shell applies.",
+      "ultrawide": "Not used.",
+      "4k": "Not used."
+    },
+    "boards": [
+      "Phone1Builds",
+      "Phone2Detail",
+      "Phone3Notices"
+    ],
+    "related": [
+      "layout-and-touch",
+      "tab-bar",
+      "action-menu",
+      "notice-tray",
+      "scrim"
+    ],
+    "bible": "2.9"
+  },
+  "layout-web": {
+    "title": "Web layout",
+    "area": "layouts",
+    "layer": null,
+    "short": "A browser window follows the width rules.",
+    "description": "Here web means an app in a browser window. The spec gives it two rules: touch rules under 640px, and on wider screens add columns, never bigger controls. Tablet layouts and the widths between 640 and 1280px are Not decided yet.",
+    "rules": [
+      "Under 640px apply the phone touch rules.",
+      "From 640px use the App shell with 36px controls.",
+      "Add columns and panes as the window widens.",
+      "Keep prose at 70ch or less.",
+      "Ask the owner before choosing a tablet or in-between breakpoint."
+    ],
+    "dont": [
+      "Never scale controls up on a wide screen.",
+      "Never invent a breakpoint the spec does not give; ask the owner."
+    ],
+    "tokens": [
+      "size-titlebar",
+      "size-toolbar",
+      "size-rail",
+      "size-sidebar",
+      "size-statusbar",
+      "size-control",
+      "size-control-lg"
+    ],
+    "classes": [
+      "tk-app-shell"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div style=\"width:100%;max-width:440px\"><div style=\"display:flex;gap:4px;align-items:center;padding:4px 6px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);margin-bottom:2px\"><span class=\"m-url code-sm muted\">Browser window</span></div><div class=\"m-shell\" style=\"display:grid;gap:2px;width:100%;max-width:440px;grid-template-rows:auto auto 150px auto\"><div class=\"m-title caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Title bar 48</div><div class=\"m-tool caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Toolbar 52</div><div style=\"display:grid;gap:2px;grid-template-columns:24px 70px minmax(0,1fr) 24px;min-height:0\"><div class=\"m-rail caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Side rail 56</div><div class=\"m-tw caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;background:var(--surface-base);writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Tool window 280</div><div class=\"m-canvas\" style=\"display:grid;gap:3px;align-content:start;padding:4px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);min-width:0;overflow:hidden\"><span class=\"caption muted\">Canvas</span><div class=\"m-panels\" style=\"display:grid;gap:2px;grid-template-columns:repeat(3,minmax(0,1fr))\"><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div></div><div class=\"\" style=\"height:60px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div></div><div class=\"m-rr caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Right rail 56</div></div><div class=\"m-status caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Status bar 28</div></div></div>",
+      "pins": [
+        {
+          "sel": ".m-url",
+          "title": "Window width",
+          "text": "The width of the window decides the layout, not the device."
+        },
+        {
+          "sel": ".m-rail",
+          "title": "Side rail",
+          "text": "From 640px. Below that it becomes a Tab bar."
+        },
+        {
+          "sel": ".m-canvas",
+          "title": "Canvas",
+          "text": "Takes the spare width as columns. Controls stay 36px."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "Under 640px: Title bar 56, rows 72, controls 44, bottom Tab bar (64px, four items at most), Sheets.",
+      "web": "A browser window follows the width rules: under 640px touch rules; wider adds columns, never bigger controls. Tablet and 640 to 1280px: Not decided yet.",
+      "desktop": "A wide window uses the desktop App shell.",
+      "ultrawide": "Add columns and panes. Tool window stays narrow; the Inspector docks.",
+      "4k": "Same sizes at 100% scale. More columns and rows, never bigger controls."
+    },
+    "boards": [],
+    "related": [
+      "layout-and-touch",
+      "layout-mobile",
+      "layout-desktop"
+    ],
+    "bible": "2.9"
+  },
+  "layout-desktop": {
+    "title": "Desktop layout",
+    "area": "layouts",
+    "layer": null,
+    "short": "The full App shell at 1920 by 1080.",
+    "description": "The desktop screen is the reference shape of an app. All regions are present and controls are 36px. The example has a Tool window, Canvas and Right rail.",
+    "rules": [
+      "Title bar 48, Toolbar 52, Side rail 56, Tool window 280, Status bar 28.",
+      "Use 36px controls; 28px only in dense tables.",
+      "Keep one Primary button, far right in the Toolbar.",
+      "Open one floating layer at a time; Esc closes it."
+    ],
+    "dont": [
+      "Never scale controls up.",
+      "Never use a second Primary button in a view."
+    ],
+    "tokens": [
+      "size-titlebar",
+      "size-toolbar",
+      "size-rail",
+      "size-sidebar",
+      "size-statusbar",
+      "size-control",
+      "size-control-lg"
+    ],
+    "classes": [
+      "tk-app-shell",
+      "tk-toolbar",
+      "tk-tool-window",
+      "tk-canvas",
+      "tk-status-bar"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div class=\"m-shell\" style=\"display:grid;gap:2px;width:100%;max-width:440px;grid-template-rows:auto auto 180px auto\"><div class=\"m-title caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Title bar 48</div><div class=\"m-tool caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Toolbar 52</div><div style=\"display:grid;gap:2px;grid-template-columns:28px 40px minmax(0,1fr) 28px;min-height:0\"><div class=\"m-rail caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Side rail 56</div><div class=\"m-tw caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;background:var(--surface-base);writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Tool window 280</div><div class=\"m-canvas\" style=\"display:grid;gap:3px;align-content:start;padding:4px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);min-width:0;overflow:hidden\"><span class=\"caption muted\">Canvas</span><div class=\"m-panels\" style=\"display:grid;gap:2px;grid-template-columns:repeat(3,minmax(0,1fr))\"><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div></div><div class=\"m-table\" style=\"height:60px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div><div class=\"m-code\" style=\"height:36px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-sunken)\"></div></div><div class=\"m-rr caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Right rail 56</div></div><div class=\"m-status caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Status bar 28</div></div>",
+      "pins": [
+        {
+          "sel": ".m-title",
+          "title": "Title bar",
+          "text": "48px: App mark, project, branch, account."
+        },
+        {
+          "sel": ".m-tool",
+          "title": "Toolbar",
+          "text": "52px. Ghost actions, one Primary at the far right."
+        },
+        {
+          "sel": ".m-tw",
+          "title": "Tool window",
+          "text": "280px. Selected row: Ember wash and marker."
+        },
+        {
+          "sel": ".m-canvas",
+          "title": "Canvas",
+          "text": "Panels, then the Table, then the Code block."
+        },
+        {
+          "sel": ".m-status",
+          "title": "Status bar",
+          "text": "28px: sync, branch, counts, bell."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "Under 640px: Title bar 56, rows 72, controls 44, bottom Tab bar (64px, four items at most), Sheets.",
+      "web": "A desktop-width browser window uses this shell.",
+      "desktop": "Full App shell. Inspector is optional and opens from the Right rail.",
+      "ultrawide": "Add columns and panes. Tool window stays narrow; the Inspector docks.",
+      "4k": "Same sizes at 100% scale. More columns and rows, never bigger controls."
+    },
+    "boards": [
+      "Desk1080Workspace",
+      "Desk1080Layers"
+    ],
+    "related": [
+      "layout-and-touch",
+      "title-bar",
+      "toolbar",
+      "tool-window",
+      "canvas",
+      "status-bar"
+    ],
+    "bible": "2.9"
+  },
+  "layout-ultrawide": {
+    "title": "Ultrawide layout",
+    "area": "layouts",
+    "layer": null,
+    "short": "Extra width becomes columns and panes.",
+    "description": "At 3440 by 1440 the example shows three panes: Tool window, Canvas and a docked Inspector. Four stage Panels sit in a row and the Code block moves beside the Table. The exact widths where these switch on are Not decided yet.",
+    "rules": [
+      "Add columns and panes.",
+      "Keep the Tool window narrow (300px on the example).",
+      "Dock the Inspector beside the Canvas (440px on the example).",
+      "Put the Code block beside the Table when there is room.",
+      "Keep controls at 36px."
+    ],
+    "dont": [
+      "Never give extra width to the Tool window.",
+      "Never scale controls up."
+    ],
+    "tokens": [
+      "size-titlebar",
+      "size-toolbar",
+      "size-rail",
+      "size-sidebar",
+      "size-statusbar",
+      "size-control",
+      "size-control-lg"
+    ],
+    "classes": [
+      "tk-app-shell",
+      "tk-panel",
+      "tk-table"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div class=\"m-shell\" style=\"display:grid;gap:2px;width:100%;max-width:440px;grid-template-rows:auto auto 130px auto\"><div class=\"m-title caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Title bar 48</div><div class=\"m-tool caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Toolbar 52</div><div style=\"display:grid;gap:2px;grid-template-columns:14px 36px minmax(0,1fr) 36px 14px;min-height:0\"><div class=\"m-rail caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\"></div><div class=\"m-tw caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;background:var(--surface-base);writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Tool window</div><div class=\"m-canvas\" style=\"display:grid;gap:3px;align-content:start;padding:4px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);min-width:0;overflow:hidden\"><span class=\"caption muted\">Canvas</span><div class=\"m-panels\" style=\"display:grid;gap:2px;grid-template-columns:repeat(4,minmax(0,1fr))\"><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div></div><div style=\"display:grid;gap:2px;grid-template-columns:3fr 2fr\"><div class=\"m-table\" style=\"height:70px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div><div class=\"m-code\" style=\"height:48px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-sunken)\"></div></div></div><div class=\"m-insp caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;;writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Inspector 440</div><div class=\"m-rr caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\"></div></div><div class=\"m-status caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Status bar 28</div></div>",
+      "pins": [
+        {
+          "sel": ".m-tw",
+          "title": "Tool window",
+          "text": "Stays 300px. Extra width never goes here."
+        },
+        {
+          "sel": ".m-panels",
+          "title": "Panel row",
+          "text": "Four Panels across, one per pipeline stage."
+        },
+        {
+          "sel": ".m-code",
+          "title": "Code block",
+          "text": "Sits beside the Table when there is room."
+        },
+        {
+          "sel": ".m-insp",
+          "title": "Inspector",
+          "text": "440px on the example, opened from the Right rail."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "Not used.",
+      "web": "A very wide window gains the same columns.",
+      "desktop": "Without the extra width: stacked, no docked Inspector.",
+      "ultrawide": "Three panes, 36px controls, space-8 Canvas padding.",
+      "4k": "Same sizes at 100% scale. More columns and rows, never bigger controls."
+    },
+    "boards": [
+      "Ultrawide"
+    ],
+    "related": [
+      "layout-and-touch",
+      "layout-4k",
+      "right-rail-and-inspector",
+      "panel",
+      "table"
+    ],
+    "bible": "2.9"
+  },
+  "layout-4k": {
+    "title": "4K layout",
+    "area": "layouts",
+    "layer": null,
+    "short": "Everything in view at 100% scale.",
+    "description": "At 3840 by 2160 density holds: the bars and controls are the same size as on 1080p. The space goes to six Panels across, a longer Table and a wider Inspector. A split canvas compares two builds in equal halves.",
+    "rules": [
+      "Add columns, not size.",
+      "Show more rows before adding pagination.",
+      "Widen the Inspector (480px on the example) and Tool window (320px) only as content needs.",
+      "Split the Canvas into equal halves to compare."
+    ],
+    "dont": [
+      "Never scale controls up.",
+      "Never enlarge the Side rail or Status bar."
+    ],
+    "tokens": [
+      "size-titlebar",
+      "size-toolbar",
+      "size-rail",
+      "size-sidebar",
+      "size-statusbar",
+      "size-control",
+      "size-control-lg"
+    ],
+    "classes": [
+      "tk-app-shell",
+      "tk-panel",
+      "tk-table"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div class=\"m-shell\" style=\"display:grid;gap:2px;width:100%;max-width:440px;grid-template-rows:auto auto 150px auto\"><div class=\"m-title caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Title bar 48</div><div class=\"m-tool caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Toolbar 52</div><div style=\"display:grid;gap:2px;grid-template-columns:14px 36px minmax(0,1fr) 36px 14px;min-height:0\"><div class=\"m-rail caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\"></div><div class=\"m-tw caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;background:var(--surface-base);writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Tool window</div><div class=\"m-canvas\" style=\"display:grid;gap:3px;align-content:start;padding:4px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);min-width:0;overflow:hidden\"><span class=\"caption muted\">Canvas</span><div class=\"m-panels\" style=\"display:grid;gap:2px;grid-template-columns:repeat(6,minmax(0,1fr))\"><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div></div><div style=\"display:grid;gap:2px;grid-template-columns:2fr 1fr\"><div class=\"m-table\" style=\"height:90px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div><div style=\"display:grid;gap:2px\"><div class=\"m-queue\" style=\"height:30px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div><div class=\"m-code\" style=\"height:40px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-sunken)\"></div></div></div></div><div class=\"m-insp caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;;writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Inspector 480</div><div class=\"m-rr caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\"></div></div><div class=\"m-status caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Status bar 28</div></div>",
+      "pins": [
+        {
+          "sel": ".m-panels",
+          "title": "Panel grid",
+          "text": "Six across at 3840."
+        },
+        {
+          "sel": ".m-table",
+          "title": "Table",
+          "text": "Twenty-eight rows visible on the example."
+        },
+        {
+          "sel": ".m-queue",
+          "title": "Short list",
+          "text": "Short lists live in a Panel beside the Table."
+        },
+        {
+          "sel": ".m-insp",
+          "title": "Inspector",
+          "text": "480px on the example."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "Not used.",
+      "web": "A 4K window at 100% gains the same columns.",
+      "desktop": "Fewer columns, same control sizes.",
+      "ultrawide": "Add columns and panes. Tool window stays narrow; the Inspector docks.",
+      "4k": "Six Panels, long Table, 480px Inspector, 36px controls."
+    },
+    "boards": [
+      "UHD4KOverview",
+      "UHD4KSplit"
+    ],
+    "related": [
+      "layout-and-touch",
+      "layout-ultrawide",
+      "canvas",
+      "panel",
+      "table"
+    ],
+    "bible": "2.9"
+  },
+  "board-Main": {
+    "title": "Language · Colour",
+    "area": "boards",
+    "layer": null,
+    "short": "The Cappuccino palette by role.",
+    "description": "Colour swatches grouped by role: surfaces, Ink, the Ember set, the Signal set, Ink and the four Signatures. Each swatch names its token and hex.",
+    "rules": [
+      "Pick colour by role, using token names.",
+      "Keep Signatures for the App mark and Title bar dot.",
+      "Board size on the Landscape: 1200 × 1120."
+    ],
+    "dont": [
+      "Never take a style value from a picture of a board; use the tokens."
+    ],
+    "tokens": [
+      "surface-base",
+      "accent",
+      "success-fg"
+    ],
+    "classes": [
+      "tk-status"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div style=\"display:grid;gap:6px;grid-template-columns:repeat(3,1fr);width:100%;max-width:300px\"><div class=\"m-void caption\" style=\"background:var(--surface-sunken);border:1px solid var(--border-subtle);border-radius:var(--radius-md);height:44px;padding:4px 6px;color:var(--text-primary)\">sunken</div><div class=\" caption\" style=\"background:var(--surface-base);border:1px solid var(--border-subtle);border-radius:var(--radius-md);height:44px;padding:4px 6px;color:var(--text-primary)\">base</div><div class=\" caption\" style=\"background:var(--surface-raised);border:1px solid var(--border-subtle);border-radius:var(--radius-md);height:44px;padding:4px 6px;color:var(--text-primary)\">raised</div><div class=\"m-ember\" style=\"height:44px;border-radius:var(--radius-md);background:var(--accent)\"></div><div class=\"m-signal rowf\" style=\"grid-column:span 2\"><span class=\"tk-status tk-status--success\">Go</span><span class=\"tk-status tk-status--attention\">Wait</span><span class=\"tk-status tk-status--danger\">Stop</span></div></div>",
+      "pins": [
+        {
+          "sel": ".m-void",
+          "title": "Surfaces",
+          "text": "Depth runs from Void up: nearer is lighter."
+        },
+        {
+          "sel": ".m-ember",
+          "title": "Ember",
+          "text": "The peach accent. No blue accent."
+        },
+        {
+          "sel": ".m-signal",
+          "title": "Signal",
+          "text": "Status is colour plus a word."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "The board is a fixed sheet: pan and zoom to read it.",
+      "web": "Fixed sheet; scales to the window.",
+      "desktop": "Fixed sheet.",
+      "ultrawide": "Fixed sheet.",
+      "4k": "Fixed sheet."
+    },
+    "boards": [
+      "Main"
+    ],
+    "related": [
+      "colour",
+      "surfaces",
+      "ember",
+      "signal",
+      "signatures"
+    ],
+    "bible": "4.2"
+  },
+  "board-Type": {
+    "title": "Language · Type",
+    "area": "boards",
+    "layer": null,
+    "short": "The 11 text roles.",
+    "description": "Each text role with a sample, size, line height and weight, the class name and what it is for.",
+    "rules": [
+      "IBM Plex Sans for words, JetBrains Mono for code, numbers and hashes.",
+      "Pick the role by context. Weights 400, 500 and 600.",
+      "Board size on the Landscape: 1200 × 880."
+    ],
+    "dont": [
+      "Never take a style value from a picture of a board; use the tokens."
+    ],
+    "tokens": [
+      "font-sans",
+      "font-mono"
+    ],
+    "classes": [],
+    "mock": {
+      "bg": "floor",
+      "html": "<div style=\"display:grid;gap:6px\"><span class=\"title-lg m-lg\">Title large</span><span class=\"body m-body\">Body text for explanation.</span><span class=\"code-sm m-code\">a1b2c3d · 1m 42s</span></div>",
+      "pins": [
+        {
+          "sel": ".m-lg",
+          "title": "Title large",
+          "text": "28 / 36, weight 600. Names the page."
+        },
+        {
+          "sel": ".m-body",
+          "title": "Body",
+          "text": "15 / 24, weight 400."
+        },
+        {
+          "sel": ".m-code",
+          "title": "Code small",
+          "text": "13 / 18 mono, for hashes and times."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "The board is a fixed sheet: pan and zoom to read it.",
+      "web": "Fixed sheet; scales to the window.",
+      "desktop": "Fixed sheet.",
+      "ultrawide": "Fixed sheet.",
+      "4k": "Fixed sheet."
+    },
+    "boards": [
+      "Type"
+    ],
+    "related": [
+      "type",
+      "type-title-lg",
+      "type-body",
+      "type-code-sm"
+    ],
+    "bible": "4.2"
+  },
+  "board-Keys": {
+    "title": "Language · Keys and signals",
+    "area": "boards",
+    "layer": null,
+    "short": "Buttons, badges, Kbd, Inputs and notices.",
+    "description": "The five button kinds and Disabled, three sizes, Status badges with words, Kbd, a focused Input with Ember glow, Tabs, Banners and a Toast.",
+    "rules": [
+      "Keycap edge on Primary, Secondary, Danger and Confirm only.",
+      "One Primary button per view.",
+      "Board size on the Landscape: 1200 × 1000."
+    ],
+    "dont": [
+      "Never take a style value from a picture of a board; use the tokens."
+    ],
+    "tokens": [
+      "accent-edge",
+      "focus-ring"
+    ],
+    "classes": [
+      "tk-button--primary",
+      "tk-kbd",
+      "tk-status"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div style=\"display:grid;gap:10px;justify-items:start\"><div class=\"rowf\"><button class=\"tk-button tk-button--primary\">Run build</button><button class=\"tk-button tk-button--ghost\">Sort</button></div><div class=\"rowf\"><span class=\"tk-kbd\">F2</span><span class=\"tk-status tk-status--danger\">Failed</span></div></div>",
+      "pins": [
+        {
+          "sel": ".tk-button--primary",
+          "title": "Keycap edge",
+          "text": "A 2px ledge means press me."
+        },
+        {
+          "sel": ".tk-button--ghost",
+          "title": "Ghost",
+          "text": "Quiet actions have no ledge."
+        },
+        {
+          "sel": ".tk-kbd",
+          "title": "Kbd",
+          "text": "Shortcut keycap."
+        },
+        {
+          "sel": ".tk-status",
+          "title": "Status badge",
+          "text": "Colour plus a word."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "The board is a fixed sheet: pan and zoom to read it.",
+      "web": "Fixed sheet; scales to the window.",
+      "desktop": "Fixed sheet.",
+      "ultrawide": "Fixed sheet.",
+      "4k": "Fixed sheet."
+    },
+    "boards": [
+      "Keys"
+    ],
+    "related": [
+      "keycap-edge",
+      "button-primary",
+      "button-ghost",
+      "kbd",
+      "status-badge",
+      "states-and-focus"
+    ],
+    "bible": "4.2"
+  },
+  "board-Themes": {
+    "title": "Language · Themes",
+    "area": "boards",
+    "layer": null,
+    "short": "Night and Day side by side.",
+    "description": "The same screen fragment in both themes. Night is the default and is designed first; Day is the fallback.",
+    "rules": [
+      "Default to Night and support Day.",
+      "Check both themes before delivering.",
+      "Board size on the Landscape: 1200 × 640."
+    ],
+    "dont": [
+      "Never take a style value from a picture of a board; use the tokens."
+    ],
+    "tokens": [
+      "surface-base",
+      "text-primary"
+    ],
+    "classes": [],
+    "mock": {
+      "bg": "floor",
+      "html": "<div style=\"display:grid;gap:8px;grid-template-columns:1fr 1fr;width:100%;max-width:300px\"><div class=\"m-night\" data-theme=\"dark\" style=\"background:var(--surface-base);color:var(--text-primary);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:10px;display:grid;gap:6px\"><span class=\"caption\">Night</span><span class=\"tk-status tk-status--success\">Passing</span></div><div class=\"m-day\" data-theme=\"light\" style=\"background:var(--surface-base);color:var(--text-primary);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:10px;display:grid;gap:6px\"><span class=\"caption\">Day</span><span class=\"tk-status tk-status--success\">Passing</span></div></div>",
+      "pins": [
+        {
+          "sel": ".m-night",
+          "title": "Night",
+          "text": "Default. Designed first."
+        },
+        {
+          "sel": ".m-day",
+          "title": "Day",
+          "text": "Fallback. Always supported."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "The board is a fixed sheet: pan and zoom to read it.",
+      "web": "Fixed sheet; scales to the window.",
+      "desktop": "Fixed sheet.",
+      "ultrawide": "Fixed sheet.",
+      "4k": "Fixed sheet."
+    },
+    "boards": [
+      "Themes"
+    ],
+    "related": [
+      "themes",
+      "tokens",
+      "colour"
+    ],
+    "bible": "4.2"
+  },
+  "board-VocabNightTerms": {
+    "title": "Vocabulary · Night terms",
+    "area": "boards",
+    "layer": null,
+    "short": "The eight Night words, each with a mock.",
+    "description": "Numbered items 01 to 08: Depth, Edge light, Ember, Ember glow, Signal, Ink, Keycap edge and Kbd. One short line, then an image.",
+    "rules": [
+      "Name things with these words.",
+      "Board size on the Landscape: 1944 × 1056."
+    ],
+    "dont": [
+      "Never take a style value from a picture of a board; use the tokens."
+    ],
+    "tokens": [
+      "edge-light",
+      "glow-ember"
+    ],
+    "classes": [
+      "tk-edge",
+      "tk-glow"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div style=\"display:grid;gap:4px;width:100%;max-width:280px\"><div class=\"m-a\" style=\"display:flex;justify-content:space-between;gap:12px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:6px 10px\"><span class=\"control\">Depth</span><span class=\"caption muted\">Void to Float</span></div><div class=\"m-b\" style=\"display:flex;justify-content:space-between;gap:12px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:6px 10px\"><span class=\"control\">Edge light</span><span class=\"caption muted\">1px top highlight</span></div><div class=\"m-c\" style=\"display:flex;justify-content:space-between;gap:12px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:6px 10px\"><span class=\"control\">Ember</span><span class=\"caption muted\">the accent</span></div></div>",
+      "pins": [
+        {
+          "sel": ".m-a",
+          "title": "Depth",
+          "text": "Void, Deck, Floor, Lift, Float."
+        },
+        {
+          "sel": ".m-b",
+          "title": "Edge light",
+          "text": "On near surfaces."
+        },
+        {
+          "sel": ".m-c",
+          "title": "Ember",
+          "text": "The peach accent."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "The board is a fixed sheet: pan and zoom to read it.",
+      "web": "Fixed sheet; scales to the window.",
+      "desktop": "Fixed sheet.",
+      "ultrawide": "Fixed sheet.",
+      "4k": "Fixed sheet."
+    },
+    "boards": [
+      "VocabNightTerms"
+    ],
+    "related": [
+      "depth",
+      "edge-light",
+      "ember-term",
+      "signal-term",
+      "ink-term",
+      "keycap-edge",
+      "kbd"
+    ],
+    "bible": "4.3"
+  },
+  "board-VocabAppRegions": {
+    "title": "Vocabulary · App regions",
+    "area": "boards",
+    "layer": null,
+    "short": "Items 09 to 16: the parts of the shell.",
+    "description": "Title bar, Toolbar, Side rail, Tool window, Canvas, Panel, Right rail with Inspector, and Status bar, each shown as a mock.",
+    "rules": [
+      "Name regions with these words.",
+      "Board size on the Landscape: 1944 × 1096."
+    ],
+    "dont": [
+      "Never take a style value from a picture of a board; use the tokens."
+    ],
+    "tokens": [
+      "size-titlebar",
+      "size-toolbar",
+      "size-rail",
+      "size-sidebar",
+      "size-statusbar",
+      "size-control",
+      "size-control-lg"
+    ],
+    "classes": [
+      "tk-title-bar",
+      "tk-panel"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div class=\"m-shell\" style=\"display:grid;gap:2px;width:100%;max-width:440px;grid-template-rows:auto auto 130px auto\"><div class=\"m-title caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Title bar 48</div><div class=\"m-tool caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Toolbar 52</div><div style=\"display:grid;gap:2px;grid-template-columns:24px 70px minmax(0,1fr) 24px;min-height:0\"><div class=\"m-rail caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Side rail 56</div><div class=\"m-tw caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;background:var(--surface-base);writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Tool window 280</div><div class=\"m-canvas\" style=\"display:grid;gap:3px;align-content:start;padding:4px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);min-width:0;overflow:hidden\"><span class=\"caption muted\">Canvas</span><div class=\"m-panel\" style=\"height:30px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div></div><div class=\"m-rr caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Right rail 56</div></div><div class=\"m-status caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Status bar 28</div></div>",
+      "pins": [
+        {
+          "sel": ".m-title",
+          "title": "09 Title bar",
+          "text": "48px."
+        },
+        {
+          "sel": ".m-rail",
+          "title": "11 Side rail",
+          "text": "56px."
+        },
+        {
+          "sel": ".m-panel",
+          "title": "14 Panel",
+          "text": "Flat and bordered."
+        },
+        {
+          "sel": ".m-status",
+          "title": "16 Status bar",
+          "text": "28px."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "The board is a fixed sheet: pan and zoom to read it.",
+      "web": "Fixed sheet; scales to the window.",
+      "desktop": "Fixed sheet.",
+      "ultrawide": "Fixed sheet.",
+      "4k": "Fixed sheet."
+    },
+    "boards": [
+      "VocabAppRegions"
+    ],
+    "related": [
+      "title-bar",
+      "toolbar",
+      "side-rail",
+      "tool-window",
+      "canvas",
+      "panel",
+      "right-rail-and-inspector",
+      "status-bar"
+    ],
+    "bible": "4.3"
+  },
+  "board-VocabLayers": {
+    "title": "Vocabulary · Layers and feedback",
+    "area": "boards",
+    "layer": null,
+    "short": "Items 17 to 23: what floats and what tells you.",
+    "description": "Nav menu, Action menu, Switcher, Tooltip and Peek, Notice tray, Toast and Banner, and Status badge.",
+    "rules": [
+      "One layer at a time; Esc closes.",
+      "Nav menu holds places; Action menu holds actions.",
+      "Board size on the Landscape: 1944 × 1376."
+    ],
+    "dont": [
+      "Never take a style value from a picture of a board; use the tokens."
+    ],
+    "tokens": [
+      "shadow-popover",
+      "radius-lg"
+    ],
+    "classes": [
+      "tk-nav-menu",
+      "tk-action-menu",
+      "tk-notice-tray"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div style=\"display:grid;gap:4px;width:100%;max-width:280px\"><div class=\"m-a\" style=\"display:flex;justify-content:space-between;gap:12px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:6px 10px\"><span class=\"control\">Nav menu</span><span class=\"caption muted\">left, places</span></div><div class=\"m-b\" style=\"display:flex;justify-content:space-between;gap:12px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:6px 10px\"><span class=\"control\">Action menu</span><span class=\"caption muted\">right, actions</span></div><div class=\"m-c\" style=\"display:flex;justify-content:space-between;gap:12px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:6px 10px\"><span class=\"control\">Notice tray</span><span class=\"caption muted\">bottom, history</span></div></div>",
+      "pins": [
+        {
+          "sel": ".m-a",
+          "title": "Nav menu",
+          "text": "264px, on surface-chrome."
+        },
+        {
+          "sel": ".m-b",
+          "title": "Action menu",
+          "text": "232px, 32px rows."
+        },
+        {
+          "sel": ".m-c",
+          "title": "Notice tray",
+          "text": "Rolls up from the bell."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "The board is a fixed sheet: pan and zoom to read it.",
+      "web": "Fixed sheet; scales to the window.",
+      "desktop": "Fixed sheet.",
+      "ultrawide": "Fixed sheet.",
+      "4k": "Fixed sheet."
+    },
+    "boards": [
+      "VocabLayers"
+    ],
+    "related": [
+      "floating-layers",
+      "nav-menu",
+      "action-menu",
+      "switcher",
+      "tooltip-and-peek",
+      "notice-tray",
+      "toast-and-banner",
+      "status-badge"
+    ],
+    "bible": "4.3"
+  },
+  "board-Phone1Builds": {
+    "title": "Phone · Builds list",
+    "area": "boards",
+    "layer": null,
+    "short": "Buildboard on a phone.",
+    "description": "Title bar, Tabs, 72px rows, a full-width Primary and the bottom Tab bar, at 390 by 844 with numbered callouts.",
+    "rules": [
+      "Rows 72px with status at the right.",
+      "Large Primary full width, above the Tab bar.",
+      "Board size on the Landscape: 1206 × 1036, screen 390 × 844."
+    ],
+    "dont": [
+      "Never take a style value from a picture of a board; use the tokens."
+    ],
+    "tokens": [
+      "size-control-lg"
+    ],
+    "classes": [
+      "tk-button--lg",
+      "tk-tabs"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div style=\"width:100%;max-width:220px;margin:0 auto;display:grid;gap:2px;border:1px solid var(--border-strong);border-radius:20px;padding:8px;background:var(--surface-base)\"><div class=\"m-title caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Title bar 56</div><div class=\"m-row\" style=\"display:flex;justify-content:space-between;align-items:center;height:40px;border-bottom:1px solid var(--border-subtle)\"><span class=\"caption\">main · #412</span><span class=\"tk-status tk-status--success\">Passing</span></div><div class=\"m-row\" style=\"display:flex;justify-content:space-between;align-items:center;height:40px;border-bottom:1px solid var(--border-subtle)\"><span class=\"caption\">main · #412</span><span class=\"tk-status tk-status--success\">Passing</span></div><div class=\"m-row\" style=\"display:flex;justify-content:space-between;align-items:center;height:40px;border-bottom:1px solid var(--border-subtle)\"><span class=\"caption\">main · #412</span><span class=\"tk-status tk-status--success\">Passing</span></div><button class=\"tk-button tk-button--primary tk-button--lg m-primary\" style=\"width:100%\">New build</button><div class=\"m-tabbar caption\" style=\"display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:8px 0;background:var(--surface-chrome);color:var(--text-secondary)\"><span>Builds</span><span>Search</span><span>Notices</span><span>Settings</span></div></div>",
+      "pins": [
+        {
+          "sel": ".m-title",
+          "title": "Title bar",
+          "text": "56px on touch."
+        },
+        {
+          "sel": ".m-row",
+          "title": "Row",
+          "text": "72px for thumbs."
+        },
+        {
+          "sel": ".m-primary",
+          "title": "Primary, large",
+          "text": "44px, full width."
+        },
+        {
+          "sel": ".m-tabbar",
+          "title": "Tab bar",
+          "text": "Four items at most."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "390 × 844, touch.",
+      "web": "No browser-window board is drawn. Not decided yet.",
+      "desktop": "Not this screen.",
+      "ultrawide": "Not this screen.",
+      "4k": "Not this screen."
+    },
+    "boards": [
+      "Phone1Builds"
+    ],
+    "related": [
+      "layout-mobile",
+      "tab-bar",
+      "row",
+      "button-primary",
+      "tabs"
+    ],
+    "bible": "4.6"
+  },
+  "board-Phone2Detail": {
+    "title": "Phone · Build detail with Action sheet",
+    "area": "boards",
+    "layer": null,
+    "short": "Detail view with the Action menu as a bottom sheet.",
+    "description": "A Ghost back button, a success Banner, stacked Panels and a Code block, under a Scrim with the Action sheet open.",
+    "rules": [
+      "Back is a Ghost icon button, top left.",
+      "Sheet rows 48px, no Kbd, Danger last after a divider.",
+      "Board size on the Landscape: 1206 × 1036, screen 390 × 844."
+    ],
+    "dont": [
+      "Never take a style value from a picture of a board; use the tokens."
+    ],
+    "tokens": [
+      "surface-raised",
+      "danger-fg"
+    ],
+    "classes": [
+      "tk-action-menu",
+      "tk-banner--success"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div style=\"width:100%;max-width:220px;margin:0 auto;display:grid;gap:2px;border:1px solid var(--border-strong);border-radius:20px;padding:8px;background:var(--surface-base)\"><div class=\"tk-banner tk-banner--success m-banner\"><b>Passing</b> 412 tests</div><div class=\"\" style=\"height:40px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div><div class=\"m-sheet\" style=\"border:1px solid var(--border-subtle);border-radius:16px 16px 0 0;background:var(--surface-raised);padding:6px\"><div style=\"width:36px;height:4px;border-radius:999px;background:var(--border-strong);margin:0 auto 6px\"></div><div class=\"tk-action-item m-item\">Re-run</div><div class=\"tk-action-sep\"></div><div class=\"tk-action-item tk-action-item--danger\">Delete build</div></div></div>",
+      "pins": [
+        {
+          "sel": ".m-banner",
+          "title": "Banner",
+          "text": "Says what is still true."
+        },
+        {
+          "sel": ".m-sheet",
+          "title": "Action sheet",
+          "text": "On touch the Action menu becomes a bottom sheet."
+        },
+        {
+          "sel": ".tk-action-item--danger",
+          "title": "Danger item",
+          "text": "Last, in red, after a divider."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "390 × 844, touch.",
+      "web": "No browser-window board is drawn. Not decided yet.",
+      "desktop": "Not this screen.",
+      "ultrawide": "Not this screen.",
+      "4k": "Not this screen."
+    },
+    "boards": [
+      "Phone2Detail"
+    ],
+    "related": [
+      "layout-mobile",
+      "action-menu",
+      "scrim",
+      "toast-and-banner",
+      "code-block"
+    ],
+    "bible": "4.6"
+  },
+  "board-Phone3Notices": {
+    "title": "Phone · Notice tray",
+    "area": "boards",
+    "layer": null,
+    "short": "Toast above a rising tray.",
+    "description": "The Notice tray fills most of the screen over a Scrim, with a drag handle, Today and Earlier groups and unread dots. A Toast floats above.",
+    "rules": [
+      "Tray fills 80% of the height with a drag handle.",
+      "Group Today and Earlier; mark unread with an Ember dot.",
+      "Board size on the Landscape: 1206 × 1036, screen 390 × 844."
+    ],
+    "dont": [
+      "Never take a style value from a picture of a board; use the tokens."
+    ],
+    "tokens": [
+      "surface-raised"
+    ],
+    "classes": [
+      "tk-notice-tray",
+      "tk-toast"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div style=\"width:100%;max-width:220px;margin:0 auto;display:grid;gap:2px;border:1px solid var(--border-strong);border-radius:20px;padding:8px;background:var(--surface-base)\"><div class=\"tk-toast m-toast\" style=\"padding:8px 12px\"><div class=\"tk-toast__title\">Build finished</div></div><div class=\"tk-notice-tray m-tray\"><div class=\"tk-notice-tray__handle\"></div><div class=\"tk-notice-tray__head\"><span class=\"heading\">Notices</span></div><div class=\"tk-notice-tray__body\"><div class=\"tk-notice-tray__group\">Today</div><div class=\"tk-notice-row is-unread\"><span></span><div class=\"tk-notice-row__title\">Build failed</div><span class=\"tk-notice-row__time\">13:42</span></div></div></div></div>",
+      "pins": [
+        {
+          "sel": ".m-toast",
+          "title": "Toast",
+          "text": "Just happened."
+        },
+        {
+          "sel": ".tk-notice-tray__handle",
+          "title": "Handle",
+          "text": "Drag down to dismiss."
+        },
+        {
+          "sel": ".tk-notice-row",
+          "title": "Unread dot",
+          "text": "Ember dot means unread."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "390 × 844, touch.",
+      "web": "No browser-window board is drawn. Not decided yet.",
+      "desktop": "Not this screen.",
+      "ultrawide": "Not this screen.",
+      "4k": "Not this screen."
+    },
+    "boards": [
+      "Phone3Notices"
+    ],
+    "related": [
+      "layout-mobile",
+      "notice-tray",
+      "toast-and-banner",
+      "scrim"
+    ],
+    "bible": "4.6"
+  },
+  "board-Desk1080Workspace": {
+    "title": "1080p · Workspace",
+    "area": "boards",
+    "layer": null,
+    "short": "The full App shell at 1920 by 1080.",
+    "description": "Every region of the shell in one working screen: Toolbar with one Primary, Tool window, Canvas with Panels, Table and Code block, and the Right rail.",
+    "rules": [
+      "One Primary, far right in the Toolbar.",
+      "Controls 36px.",
+      "Board size on the Landscape: 2858 × 1300, screen 1920 × 1080."
+    ],
+    "dont": [
+      "Never take a style value from a picture of a board; use the tokens."
+    ],
+    "tokens": [
+      "size-titlebar",
+      "size-toolbar",
+      "size-rail",
+      "size-sidebar",
+      "size-statusbar",
+      "size-control",
+      "size-control-lg"
+    ],
+    "classes": [
+      "tk-app-shell"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div class=\"m-shell\" style=\"display:grid;gap:2px;width:100%;max-width:440px;grid-template-rows:auto auto 130px auto\"><div class=\"m-title caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Title bar 48</div><div class=\"m-tool caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Toolbar 52</div><div style=\"display:grid;gap:2px;grid-template-columns:28px 40px minmax(0,1fr) 28px;min-height:0\"><div class=\"m-rail caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Side rail 56</div><div class=\"m-tw caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;background:var(--surface-base);writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Tool window 280</div><div class=\"m-canvas\" style=\"display:grid;gap:3px;align-content:start;padding:4px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);min-width:0;overflow:hidden\"><span class=\"caption muted\">Canvas</span><div class=\"m-panels\" style=\"display:grid;gap:2px;grid-template-columns:repeat(3,minmax(0,1fr))\"><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div></div><div class=\"m-table\" style=\"height:60px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div></div><div class=\"m-rr caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Right rail 56</div></div><div class=\"m-status caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Status bar 28</div></div>",
+      "pins": [
+        {
+          "sel": ".m-tool",
+          "title": "Toolbar",
+          "text": "Ghost actions, one Primary."
+        },
+        {
+          "sel": ".m-tw",
+          "title": "Tool window",
+          "text": "Selected row washed in Ember."
+        },
+        {
+          "sel": ".m-table",
+          "title": "Table",
+          "text": "Plain rows, mono hashes."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "Not this screen.",
+      "web": "No browser-window board is drawn. Not decided yet.",
+      "desktop": "1920 × 1080, desktop.",
+      "ultrawide": "Not this screen.",
+      "4k": "Not this screen."
+    },
+    "boards": [
+      "Desk1080Workspace"
+    ],
+    "related": [
+      "layout-desktop",
+      "toolbar",
+      "tool-window",
+      "table",
+      "right-rail-and-inspector"
+    ],
+    "bible": "4.6"
+  },
+  "board-Desk1080Layers": {
+    "title": "1080p · Floating layers",
+    "area": "boards",
+    "layer": null,
+    "short": "Every layer drawn at once, to compare.",
+    "description": "Nav menu, Switcher, Action menu, Toast, Tooltip, Peek and Notice tray over the workspace. In real use only one is open at a time.",
+    "rules": [
+      "Open one layer at a time.",
+      "Each layer keeps its home edge.",
+      "Board size on the Landscape: 2858 × 1300, screen 1920 × 1080."
+    ],
+    "dont": [
+      "Never take a style value from a picture of a board; use the tokens."
+    ],
+    "tokens": [
+      "shadow-popover"
+    ],
+    "classes": [
+      "tk-nav-menu",
+      "tk-action-menu",
+      "tk-peek"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div style=\"display:grid;gap:6px;grid-template-columns:1fr 1fr;width:100%;max-width:300px\"><div class=\"m-a caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;height:56px\">Nav menu<br>left</div><div class=\"m-b caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;height:56px\">Action menu<br>right of target</div><div class=\"m-c caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;height:44px\">Notice tray<br>bottom</div><div class=\"m-d caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;height:44px\">Toast<br>bottom right</div></div>",
+      "pins": [
+        {
+          "sel": ".m-a",
+          "title": "Nav menu",
+          "text": "Places you go."
+        },
+        {
+          "sel": ".m-b",
+          "title": "Action menu",
+          "text": "Things you do to the selection."
+        },
+        {
+          "sel": ".m-c",
+          "title": "Notice tray",
+          "text": "Rolls up from the bell."
+        },
+        {
+          "sel": ".m-d",
+          "title": "Toast",
+          "text": "One event that just happened."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "Not this screen.",
+      "web": "No browser-window board is drawn. Not decided yet.",
+      "desktop": "1920 × 1080, every layer open for demonstration.",
+      "ultrawide": "Not this screen.",
+      "4k": "Not this screen."
+    },
+    "boards": [
+      "Desk1080Layers"
+    ],
+    "related": [
+      "floating-layers",
+      "nav-menu",
+      "action-menu",
+      "switcher",
+      "tooltip-and-peek",
+      "notice-tray"
+    ],
+    "bible": "4.6"
+  },
+  "board-Ultrawide": {
+    "title": "Ultrawide · Pipeline",
+    "area": "boards",
+    "layer": null,
+    "short": "Pipeline stages across a 21:9 screen.",
+    "description": "Four stage Panels in a row, the Table with the Code block beside it, and a docked Inspector.",
+    "rules": [
+      "Add columns and panes, never bigger controls.",
+      "Board size on the Landscape: 4664 × 1728, screen 3440 × 1440."
+    ],
+    "dont": [
+      "Never take a style value from a picture of a board; use the tokens."
+    ],
+    "tokens": [
+      "size-titlebar",
+      "size-toolbar",
+      "size-rail",
+      "size-sidebar",
+      "size-statusbar",
+      "size-control",
+      "size-control-lg"
+    ],
+    "classes": [
+      "tk-app-shell",
+      "tk-panel",
+      "tk-table"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div class=\"m-shell\" style=\"display:grid;gap:2px;width:100%;max-width:440px;grid-template-rows:auto auto 130px auto\"><div class=\"m-title caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Title bar 48</div><div class=\"m-tool caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Toolbar 52</div><div style=\"display:grid;gap:2px;grid-template-columns:14px 36px minmax(0,1fr) 36px 14px;min-height:0\"><div class=\"m-rail caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\"></div><div class=\"m-tw caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;background:var(--surface-base);writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Tool window</div><div class=\"m-canvas\" style=\"display:grid;gap:3px;align-content:start;padding:4px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);min-width:0;overflow:hidden\"><span class=\"caption muted\">Canvas</span><div class=\"m-panels\" style=\"display:grid;gap:2px;grid-template-columns:repeat(4,minmax(0,1fr))\"><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div></div><div style=\"display:grid;gap:2px;grid-template-columns:3fr 2fr\"><div class=\"m-table\" style=\"height:70px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div><div class=\"m-code\" style=\"height:48px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-sunken)\"></div></div></div><div class=\"m-insp caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;;writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Inspector 440</div><div class=\"m-rr caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\"></div></div><div class=\"m-status caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Status bar 28</div></div>",
+      "pins": [
+        {
+          "sel": ".m-tw",
+          "title": "Tool window",
+          "text": "Stays 300px. Extra width never goes here."
+        },
+        {
+          "sel": ".m-panels",
+          "title": "Panel row",
+          "text": "Four Panels across, one per pipeline stage."
+        },
+        {
+          "sel": ".m-code",
+          "title": "Code block",
+          "text": "Sits beside the Table when there is room."
+        },
+        {
+          "sel": ".m-insp",
+          "title": "Inspector",
+          "text": "440px on the example, opened from the Right rail."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "Not this screen.",
+      "web": "No browser-window board is drawn. Not decided yet.",
+      "desktop": "Not this screen.",
+      "ultrawide": "3440 × 1440, 21:9.",
+      "4k": "Not this screen."
+    },
+    "boards": [
+      "Ultrawide"
+    ],
+    "related": [
+      "layout-ultrawide",
+      "panel",
+      "table",
+      "right-rail-and-inspector"
+    ],
+    "bible": "4.6"
+  },
+  "board-UHD4KOverview": {
+    "title": "4K · Overview",
+    "area": "boards",
+    "layer": null,
+    "short": "Everything in view at 4K.",
+    "description": "Six Panels, a long Table, a short list and Code block beside it, and a 480px Inspector.",
+    "rules": [
+      "Add columns, not size.",
+      "Board size on the Landscape: 5472 × 2544, screen 3840 × 2160."
+    ],
+    "dont": [
+      "Never take a style value from a picture of a board; use the tokens."
+    ],
+    "tokens": [
+      "size-titlebar",
+      "size-toolbar",
+      "size-rail",
+      "size-sidebar",
+      "size-statusbar",
+      "size-control",
+      "size-control-lg"
+    ],
+    "classes": [
+      "tk-app-shell",
+      "tk-panel",
+      "tk-table"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div class=\"m-shell\" style=\"display:grid;gap:2px;width:100%;max-width:440px;grid-template-rows:auto auto 150px auto\"><div class=\"m-title caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Title bar 48</div><div class=\"m-tool caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Toolbar 52</div><div style=\"display:grid;gap:2px;grid-template-columns:14px 36px minmax(0,1fr) 36px 14px;min-height:0\"><div class=\"m-rail caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\"></div><div class=\"m-tw caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;background:var(--surface-base);writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Tool window</div><div class=\"m-canvas\" style=\"display:grid;gap:3px;align-content:start;padding:4px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);min-width:0;overflow:hidden\"><span class=\"caption muted\">Canvas</span><div class=\"m-panels\" style=\"display:grid;gap:2px;grid-template-columns:repeat(6,minmax(0,1fr))\"><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div><div style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm)\"></div></div><div style=\"display:grid;gap:2px;grid-template-columns:2fr 1fr\"><div class=\"m-table\" style=\"height:90px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div><div style=\"display:grid;gap:2px\"><div class=\"m-queue\" style=\"height:30px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div><div class=\"m-code\" style=\"height:40px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-sunken)\"></div></div></div></div><div class=\"m-insp caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;;writing-mode:vertical-rl;text-align:center;padding:6px 2px\">Inspector 480</div><div class=\"m-rr caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;writing-mode:vertical-rl;text-align:center;padding:6px 2px\"></div></div><div class=\"m-status caption\" style=\"border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:4px 6px;background:var(--surface-chrome);color:var(--text-secondary);min-width:0;overflow:hidden;\">Status bar 28</div></div>",
+      "pins": [
+        {
+          "sel": ".m-panels",
+          "title": "Panel grid",
+          "text": "Six across at 3840."
+        },
+        {
+          "sel": ".m-table",
+          "title": "Table",
+          "text": "Twenty-eight rows visible on the example."
+        },
+        {
+          "sel": ".m-queue",
+          "title": "Short list",
+          "text": "Short lists live in a Panel beside the Table."
+        },
+        {
+          "sel": ".m-insp",
+          "title": "Inspector",
+          "text": "480px on the example."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "Not this screen.",
+      "web": "No browser-window board is drawn. Not decided yet.",
+      "desktop": "Not this screen.",
+      "ultrawide": "Not this screen.",
+      "4k": "3840 × 2160 at 100% scale."
+    },
+    "boards": [
+      "UHD4KOverview"
+    ],
+    "related": [
+      "layout-4k",
+      "panel",
+      "table",
+      "right-rail-and-inspector"
+    ],
+    "bible": "4.6"
+  },
+  "board-UHD4KSplit": {
+    "title": "4K · Split canvas",
+    "area": "boards",
+    "layer": null,
+    "short": "Two builds compared, with notices.",
+    "description": "The Canvas splits into equal halves with one divider, the same parts on both sides. A Toast and the Notice tray are shown.",
+    "rules": [
+      "Equal halves, one divider, the same parts both sides.",
+      "A Banner says what is still true; a Toast what just happened.",
+      "Board size on the Landscape: 5472 × 2544, screen 3840 × 2160."
+    ],
+    "dont": [
+      "Never take a style value from a picture of a board; use the tokens."
+    ],
+    "tokens": [
+      "border-subtle"
+    ],
+    "classes": [
+      "tk-canvas",
+      "tk-banner--danger"
+    ],
+    "mock": {
+      "bg": "floor",
+      "html": "<div style=\"display:grid;gap:8px;grid-template-columns:1fr 1fr;width:100%;max-width:440px\"><div class=\"m-a\" style=\"display:grid;gap:3px;align-content:start\"><div class=\"tk-banner tk-banner--success\" style=\"padding:4px 6px\">Passing</div><div class=\"\" style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div><div class=\"\" style=\"height:50px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div></div><div class=\"m-b\" style=\"display:grid;gap:3px;align-content:start\"><div class=\"tk-banner tk-banner--danger\" style=\"padding:4px 6px\">Failed</div><div class=\"\" style=\"height:22px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div><div class=\"\" style=\"height:50px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-base)\"></div></div></div>",
+      "pins": [
+        {
+          "sel": ".m-a",
+          "title": "Split canvas",
+          "text": "Compare two builds in equal halves."
+        },
+        {
+          "sel": ".m-b",
+          "title": "Half canvas",
+          "text": "Same parts, so differences stand out."
+        },
+        {
+          "sel": ".tk-banner--danger",
+          "title": "Banner",
+          "text": "Stays until fixed."
+        }
+      ]
+    },
+    "devices": {
+      "mobile": "Not this screen.",
+      "web": "No browser-window board is drawn. Not decided yet.",
+      "desktop": "Not this screen.",
+      "ultrawide": "Not this screen.",
+      "4k": "3840 × 2160, two builds side by side."
+    },
+    "boards": [
+      "UHD4KSplit"
+    ],
+    "related": [
+      "layout-4k",
+      "canvas",
+      "toast-and-banner",
+      "notice-tray"
+    ],
+    "bible": "4.6"
+  }
+}

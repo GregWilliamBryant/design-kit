@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolkit Handbook</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/bundle.css">
+<link rel="stylesheet" href="assets/css/board.css">
+<link rel="stylesheet" href="assets/css/handbook.css">
+<link rel="stylesheet" href="assets/css/views/map.css">
+<link rel="stylesheet" href="assets/css/views/landscape.css">
+<link rel="stylesheet" href="assets/css/views/topic.css">
+<link rel="stylesheet" href="assets/css/views/reference.css">
+<link rel="stylesheet" href="assets/css/views/layouts.css">
+<link rel="stylesheet" href="assets/css/views/learn.css">
+</head>
+<body class="tk-root">
+<div id="file-warning" class="tk-banner tk-banner--attention" hidden>Serve this folder to use the Handbook: <code class="tk-code-inline">python3 -m http.server 8000</code></div>
+<script>if(location.protocol==='file:')document.getElementById('file-warning').hidden=false;</script>
+<a class="hb-skip tk-button tk-button--secondary" href="#main">Skip to content</a>
+<div id="app" class="hb-app">
+  <header class="tk-title-bar hb-title">
+    <a class="tk-app-mark hb-mark" href="#/map" aria-label="Toolkit Handbook home">H</a>
+    <span class="hb-name">Toolkit Handbook</span>
+    <nav id="crumbs" class="hb-crumbs" aria-label="Breadcrumb"></nav>
+    <span class="hb-grow"></span>
+    <button id="side-btn" class="tk-button tk-button--ghost tk-button--icon hb-side-btn" aria-label="Contents and view mode" aria-controls="side" data-tip="Contents and view mode"></button>
+    <button id="search-btn" aria-label="Search" class="tk-button tk-button--ghost hb-search-btn" data-tip="Search" data-kbd="/"><span class="hb-search-label">Search</span><span class="tk-kbd">/</span></button>
+    <button id="theme-btn" class="tk-button tk-button--ghost tk-button--icon" aria-label="Switch Night or Day" data-tip="Night / Day" data-kbd="T"></button>
+    <a id="bible-btn" class="tk-button tk-button--secondary hb-bible" href="#/bible" data-tip="Style Bible" data-kbd="B"><span class="hb-bible-ico"></span><span class="hb-bible-label">Style Bible</span></a>
+  </header>
+  <nav class="tk-side-rail hb-rail" aria-label="Sections"></nav>
+  <aside id="side" class="tk-tool-window hb-side" aria-label="Contents">
+    <div class="hb-faces" role="group" aria-label="View mode">
+      <button data-face="explore" data-tip="See it" data-kbd="E">Explore</button>
+      <button data-face="both" data-tip="Side by side" data-kbd="S">Both</button>
+      <button data-face="reference" data-tip="Read it" data-kbd="R">Reference</button>
+    </div>
+    <input id="side-filter" class="tk-input hb-filter" placeholder="Filter…" aria-label="Filter contents">
+    <div id="tree" class="hb-tree"></div>
+  </aside>
+  <main id="main" class="hb-main" tabindex="-1"></main>
+  <aside id="refpane" class="hb-refpane" aria-label="Reference" hidden>
+    <div class="hb-refpane-head"><span class="caption">Side by side</span><button id="refpane-close" class="tk-button tk-button--ghost tk-button--sm" data-kbd="E" data-tip="Back to Explore">Close</button></div>
+    <div id="refbody" class="hb-refbody"></div>
+  </aside>
+  <footer class="tk-status-bar hb-status">
+    <span id="status-route" class="hb-mono"></span><span id="status-extra" class="hb-mono"></span>
+    <span class="hb-grow"></span>
+    <span id="status-theme"></span><span id="status-version" class="hb-status-version"></span>
+    <button id="bell-btn" class="tk-bar-item hb-bell" aria-label="Notices">Notices <span id="bell-count" class="hb-mono">0</span></button>
+  </footer>
+</div>
+<div id="overlay"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

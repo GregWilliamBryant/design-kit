@@ -1,0 +1,988 @@
+[
+ {
+  "kind": "Screen \u00b7 Phone",
+  "title": "Builds list",
+  "sub": "390 \u00d7 844 \u00b7 touch \u00b7 Night",
+  "w": 390,
+  "h": 844,
+  "specs": [
+   {
+    "a": "m_top",
+    "at": [
+     0.62,
+     0.5
+    ],
+    "term": "Title bar",
+    "layer": "Deck",
+    "why": "Same bar, 56px on touch. Mark, project, bell.",
+    "tok": "size-titlebar 48 \u2192 56 \u00b7 surface-chrome",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "m_tabs",
+    "at": "c",
+    "term": "Tabs",
+    "layer": "Floor",
+    "why": "Filter the list. Ember underline marks the active tab.",
+    "tok": "tk-tab \u00b7 accent-strong 2px",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "m_row0",
+    "at": "c",
+    "term": "Row",
+    "layer": "Floor",
+    "why": "72px tall for thumbs. Status sits right, with a word.",
+    "tok": "min-height 72 \u00b7 border-subtle",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "m_tabbar",
+    "at": "c",
+    "term": "Tab bar",
+    "layer": "Deck",
+    "why": "The Side rail drops to the bottom. Four items max.",
+    "tok": "surface-chrome \u00b7 64px \u00b7 accent marker",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "m_project",
+    "at": "tl",
+    "term": "Switcher",
+    "layer": "Deck",
+    "why": "Tap the project to open a Switcher sheet.",
+    "tok": "tk-bar-item \u00b7 surface-raised",
+    "side": "r",
+    "dx": -6,
+    "dy": -6
+   },
+   {
+    "a": "m_bell",
+    "at": "tl",
+    "term": "Bell",
+    "layer": "Deck",
+    "why": "Right rail icons move up into the Title bar.",
+    "tok": "tk-rail-btn \u00b7 accent dot",
+    "side": "r",
+    "dx": 2,
+    "dy": 2
+   },
+   {
+    "a": "m_badge",
+    "at": "tl",
+    "term": "Status badge",
+    "layer": "Floor",
+    "why": "Colour plus a word, as on desktop.",
+    "tok": "success-fg \u00b7 success-subtle",
+    "side": "r",
+    "dx": 2,
+    "dy": -4
+   },
+   {
+    "a": "m_primary",
+    "at": "tl",
+    "term": "Primary, large",
+    "layer": "Lift",
+    "why": "44px, full width, one per screen. Ledge stays.",
+    "tok": "tk-button--lg \u00b7 accent-edge",
+    "side": "r",
+    "dx": -6,
+    "dy": -6
+   }
+  ]
+ },
+ {
+  "kind": "Screen \u00b7 Phone",
+  "title": "Build detail with Action sheet",
+  "sub": "390 \u00d7 844 \u00b7 touch \u00b7 Night",
+  "w": 390,
+  "h": 844,
+  "specs": [
+   {
+    "a": "m_back",
+    "at": "tl",
+    "term": "Back",
+    "layer": "Deck",
+    "why": "Ghost icon button. Always top left.",
+    "tok": "tk-button--ghost \u00b7 44px target",
+    "side": "l",
+    "dx": 4,
+    "dy": 4
+   },
+   {
+    "a": "m_banner",
+    "at": "c",
+    "term": "Banner",
+    "layer": "Floor",
+    "why": "Says what is still true about this build.",
+    "tok": "tk-banner--success \u00b7 space-3",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "m_panel",
+    "at": "tl",
+    "term": "Panel",
+    "layer": "Floor",
+    "why": "Same flat Panel, stacked in one column.",
+    "tok": "border-subtle \u00b7 radius-lg \u00b7 space-4",
+    "side": "l",
+    "dx": 6,
+    "dy": 6
+   },
+   {
+    "a": "m_code",
+    "at": "tl",
+    "term": "Code block",
+    "layer": "Void",
+    "why": "Logs stay mono, small, and clip at the edge.",
+    "tok": "surface-sunken \u00b7 code-sm",
+    "side": "l",
+    "dx": 6,
+    "dy": 6
+   },
+   {
+    "a": "m_scrim",
+    "at": "tr",
+    "term": "Scrim",
+    "layer": "Float",
+    "why": "Void at 62% dims everything behind a sheet.",
+    "tok": "surface-sunken \u00b7 62% alpha",
+    "side": "r",
+    "dx": -20,
+    "dy": 60
+   },
+   {
+    "a": "m_sheet",
+    "at": "tl",
+    "term": "Action sheet",
+    "layer": "Float",
+    "why": "On touch the Action menu becomes a bottom sheet.",
+    "tok": "surface-raised \u00b7 radius 16 \u00b7 48px rows",
+    "side": "r",
+    "dx": 24,
+    "dy": 10
+   },
+   {
+    "a": "m_item1",
+    "at": "r",
+    "term": "No Kbd",
+    "layer": "Float",
+    "why": "Shortcut keycaps are hidden on touch.",
+    "tok": "tk-kbd hidden \u00b7 48px rows",
+    "side": "r",
+    "dx": -24,
+    "dy": 0
+   },
+   {
+    "a": "m_danger",
+    "at": "tl",
+    "term": "Danger item",
+    "layer": "Float",
+    "why": "Delete sits last, in red, after a divider.",
+    "tok": "danger-fg \u00b7 danger-subtle",
+    "side": "r",
+    "dx": 24,
+    "dy": 6
+   }
+  ]
+ },
+ {
+  "kind": "Screen \u00b7 Phone",
+  "title": "Notice tray",
+  "sub": "390 \u00d7 844 \u00b7 touch \u00b7 Night",
+  "w": 390,
+  "h": 844,
+  "specs": [
+   {
+    "a": "m_toast",
+    "at": "tl",
+    "term": "Toast",
+    "layer": "Float",
+    "why": "Just happened. Floats above the scrim, then fades.",
+    "tok": "surface-raised \u00b7 shadow-popover",
+    "side": "l",
+    "dx": 10,
+    "dy": 8
+   },
+   {
+    "a": "m_tray",
+    "at": [
+     0.5,
+     0.93
+    ],
+    "term": "Notice tray",
+    "layer": "Float",
+    "why": "Rolls up from the bottom. Keeps history.",
+    "tok": "surface-raised \u00b7 220ms rise",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "m_handle",
+    "at": "c",
+    "term": "Handle",
+    "layer": "Float",
+    "why": "Drag it down to dismiss the tray.",
+    "tok": "border-strong \u00b7 36 \u00d7 4",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "m_group",
+    "at": [
+     0.9,
+     0.5
+    ],
+    "term": "Group label",
+    "layer": "Float",
+    "why": "Today, Earlier. Caption role in Dim ink.",
+    "tok": "caption \u00b7 text-muted",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "m_unread",
+    "at": "tl",
+    "term": "Unread dot",
+    "layer": "Float",
+    "why": "Ember dot means unread. Opening clears it.",
+    "tok": "accent-strong \u00b7 glow-ember",
+    "side": "r",
+    "dx": 0,
+    "dy": 22
+   },
+   {
+    "a": "m_unread",
+    "at": [
+     0.95,
+     0.5
+    ],
+    "term": "Notice row",
+    "layer": "Float",
+    "why": "Icon, title, message, time. Colour is never alone.",
+    "tok": "danger-fg \u00b7 notice-icon 20",
+    "side": "r",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "m_markall",
+    "at": "tl",
+    "term": "Ghost action",
+    "layer": "Float",
+    "why": "Quiet actions sit in the tray header.",
+    "tok": "tk-button--ghost \u00b7 sm",
+    "side": "r",
+    "dx": 0,
+    "dy": -4
+   }
+  ]
+ },
+ {
+  "kind": "Screen \u00b7 1080p",
+  "title": "Workspace",
+  "sub": "1920 \u00d7 1080 \u00b7 desktop \u00b7 Night",
+  "w": 1920,
+  "h": 1080,
+  "specs": [
+   {
+    "a": "titlebar",
+    "at": [
+     0.55,
+     0.5
+    ],
+    "term": "Title bar",
+    "layer": "Deck",
+    "why": "App mark, project, branch, account.",
+    "tok": "size-titlebar 48 \u00b7 surface-chrome",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "branch",
+    "at": "tl",
+    "term": "Switcher trigger",
+    "layer": "Deck",
+    "why": "Project and branch each open a Switcher.",
+    "tok": "tk-bar-item \u00b7 hover lifts",
+    "side": "l",
+    "dx": -4,
+    "dy": -4
+   },
+   {
+    "a": "railactive",
+    "at": "tl",
+    "term": "Side rail",
+    "layer": "Deck",
+    "why": "Icons that open panels. Active one washed in Ember.",
+    "tok": "size-rail 56 \u00b7 accent-strong marker",
+    "side": "l",
+    "dx": -2,
+    "dy": -2
+   },
+   {
+    "a": "rowsel",
+    "at": [
+     0.5,
+     0.5
+    ],
+    "term": "Tool window",
+    "layer": "Floor",
+    "why": "Lists beside the rail. Selected row: Ember wash and marker.",
+    "tok": "size-sidebar 280 \u00b7 accent-subtle",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "head",
+    "at": [
+     0.25,
+     0.5
+    ],
+    "term": "Canvas",
+    "layer": "Floor",
+    "why": "Where the work happens. Title lg names the page.",
+    "tok": "surface-base \u00b7 space-6 \u00b7 title-lg",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "statusbar",
+    "at": [
+     0.15,
+     0.5
+    ],
+    "term": "Status bar",
+    "layer": "Deck",
+    "why": "Sync, branch, counts and the notice bell.",
+    "tok": "size-statusbar 28 \u00b7 caption",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "primary",
+    "at": "tl",
+    "term": "Primary button",
+    "layer": "Lift",
+    "why": "One per view, far right, with a keycap ledge.",
+    "tok": "accent \u00b7 accent-edge \u00b7 size-control 36",
+    "side": "r",
+    "dx": -4,
+    "dy": -4
+   },
+   {
+    "a": "badge",
+    "at": "tr",
+    "term": "Status badge",
+    "layer": "Floor",
+    "why": "Colour plus a word. Never colour alone.",
+    "tok": "success-fg \u00b7 success-subtle \u00b7 label",
+    "side": "r",
+    "dx": 2,
+    "dy": -2
+   },
+   {
+    "a": "panel3",
+    "at": "tr",
+    "term": "Panel",
+    "layer": "Floor",
+    "why": "Flat and bordered. Never a card, never a shadow.",
+    "tok": "border-subtle \u00b7 radius-lg \u00b7 space-4",
+    "side": "r",
+    "dx": -10,
+    "dy": 10
+   },
+   {
+    "a": "table",
+    "at": [
+     0.97,
+     0.2
+    ],
+    "term": "Table",
+    "layer": "Floor",
+    "why": "Plain rows. Mono for hashes. Selected row washes Ember.",
+    "tok": "border-subtle \u00b7 code-sm \u00b7 accent-subtle",
+    "side": "r",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "code",
+    "at": [
+     0.97,
+     0.5
+    ],
+    "term": "Code block",
+    "layer": "Void",
+    "why": "Logs and code sit down in the Void.",
+    "tok": "surface-sunken \u00b7 code 14 / 22",
+    "side": "r",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "r2",
+    "at": "tl",
+    "term": "Right rail",
+    "layer": "Deck",
+    "why": "Panels about the selection. Dot means something changed.",
+    "tok": "size-rail 56 \u00b7 accent dot",
+    "side": "r",
+    "dx": -2,
+    "dy": -2
+   }
+  ]
+ },
+ {
+  "kind": "Screen \u00b7 1080p",
+  "title": "Floating layers in context",
+  "sub": "1920 \u00d7 1080 \u00b7 desktop \u00b7 every layer open at once",
+  "w": 1920,
+  "h": 1080,
+  "specs": [
+   {
+    "a": "navmenu",
+    "at": "tr",
+    "term": "Nav menu",
+    "layer": "Float",
+    "why": "Left. Places you go. Roomy, chrome-tinted.",
+    "tok": "surface-chrome \u00b7 264px \u00b7 accent marker",
+    "side": "l",
+    "dx": -30,
+    "dy": 30
+   },
+   {
+    "a": "switcher",
+    "at": "tr",
+    "term": "Switcher",
+    "layer": "Float",
+    "why": "Opens under the Title bar item. Recent first.",
+    "tok": "surface-raised \u00b7 300px \u00b7 search first",
+    "side": "l",
+    "dx": -30,
+    "dy": 40
+   },
+   {
+    "a": "actionmenu",
+    "at": "tl",
+    "term": "Action menu",
+    "layer": "Float",
+    "why": "Right. Things you do to the selection. Verbs.",
+    "tok": "surface-raised \u00b7 232px \u00b7 32px rows",
+    "side": "l",
+    "dx": -10,
+    "dy": 16
+   },
+   {
+    "a": "kbd",
+    "at": "c",
+    "term": "Kbd",
+    "layer": "Float",
+    "why": "Shortcuts sit at the right end of each item.",
+    "tok": "tk-kbd \u00b7 text-secondary",
+    "side": "l",
+    "dx": 14,
+    "dy": 0
+   },
+   {
+    "a": "dangeritem",
+    "at": "tl",
+    "term": "Danger item",
+    "layer": "Float",
+    "why": "Last, in red, after a divider.",
+    "tok": "danger-fg \u00b7 danger-subtle",
+    "side": "l",
+    "dx": -8,
+    "dy": 8
+   },
+   {
+    "a": "bell",
+    "at": "tl",
+    "term": "Notice bell",
+    "layer": "Deck",
+    "why": "Opens the Notice tray. Count shows unread.",
+    "tok": "tk-bar-item \u00b7 status bar",
+    "side": "l",
+    "dx": -2,
+    "dy": -2
+   },
+   {
+    "a": "toast",
+    "at": "tr",
+    "term": "Toast",
+    "layer": "Float",
+    "why": "Just happened. Fades on its own after a few seconds.",
+    "tok": "surface-raised \u00b7 shadow-popover \u00b7 360 max",
+    "side": "r",
+    "dx": -10,
+    "dy": 10
+   },
+   {
+    "a": "tooltip",
+    "at": "tl",
+    "term": "Tooltip",
+    "layer": "Float",
+    "why": "Hover names it. Kbd shows the shortcut.",
+    "tok": "text-primary fill \u00b7 400ms delay",
+    "side": "r",
+    "dx": -4,
+    "dy": -4
+   },
+   {
+    "a": "peek",
+    "at": "tr",
+    "term": "Peek",
+    "layer": "Float",
+    "why": "Linger and it previews. Click opens the Inspector.",
+    "tok": "surface-raised \u00b7 260px \u00b7 700ms delay",
+    "side": "r",
+    "dx": -10,
+    "dy": 10
+   },
+   {
+    "a": "tray",
+    "at": "tl",
+    "term": "Notice tray",
+    "layer": "Float",
+    "why": "Rolls up from the bell. Keeps history.",
+    "tok": "surface-raised \u00b7 220ms rise \u00b7 max 360",
+    "side": "r",
+    "dx": 20,
+    "dy": 10
+   }
+  ]
+ },
+ {
+  "kind": "Screen \u00b7 Ultrawide",
+  "title": "Pipeline, three panes",
+  "sub": "3440 \u00d7 1440 \u00b7 21:9 \u00b7 Night",
+  "w": 3440,
+  "h": 1440,
+  "specs": [
+   {
+    "a": "titlebar",
+    "at": [
+     0.6,
+     0.5
+    ],
+    "term": "Title bar",
+    "layer": "Deck",
+    "why": "Mark, project, branch, account. Aligned to the columns.",
+    "tok": "size-titlebar 48 \u00b7 surface-chrome",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "railactive",
+    "at": "tl",
+    "term": "Side rail",
+    "layer": "Deck",
+    "why": "Same 56px rail on every screen size.",
+    "tok": "size-rail 56 \u00b7 accent-strong marker",
+    "side": "l",
+    "dx": -2,
+    "dy": -2
+   },
+   {
+    "a": "rowsel",
+    "at": [
+     0.5,
+     0.5
+    ],
+    "term": "Tool window",
+    "layer": "Floor",
+    "why": "Stays 300px. Extra width never goes here.",
+    "tok": "size-sidebar 300 \u00b7 accent-subtle",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "head",
+    "at": [
+     0.15,
+     0.5
+    ],
+    "term": "Canvas",
+    "layer": "Floor",
+    "why": "Wide screens add columns, never bigger controls.",
+    "tok": "controls 36px \u00b7 space-8 padding",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "stage1",
+    "at": "tl",
+    "term": "Panel row",
+    "layer": "Floor",
+    "why": "Four Panels across, one per pipeline stage.",
+    "tok": "grid 4 \u00d7 1fr \u00b7 gap space-4",
+    "side": "l",
+    "dx": 10,
+    "dy": 10
+   },
+   {
+    "a": "table",
+    "at": "tl",
+    "term": "Table",
+    "layer": "Floor",
+    "why": "Fifteen rows fit with no scrolling.",
+    "tok": "border-subtle \u00b7 rows 44px",
+    "side": "l",
+    "dx": 20,
+    "dy": 20
+   },
+   {
+    "a": "primary",
+    "at": "tl",
+    "term": "Primary button",
+    "layer": "Lift",
+    "why": "Still one, still far right.",
+    "tok": "accent \u00b7 accent-edge",
+    "side": "r",
+    "dx": -4,
+    "dy": -4
+   },
+   {
+    "a": "code",
+    "at": [
+     0.97,
+     0.5
+    ],
+    "term": "Code block",
+    "layer": "Void",
+    "why": "Sits beside the Table when there is room.",
+    "tok": "surface-sunken \u00b7 code 14 / 22",
+    "side": "r",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "inspector",
+    "at": [
+     0.5,
+     0.45
+    ],
+    "term": "Inspector",
+    "layer": "Floor",
+    "why": "Opens from the Right rail. Selection details.",
+    "tok": "width 440 \u00b7 surface-base \u00b7 border-subtle",
+    "side": "r",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "insptabs",
+    "at": [
+     0.5,
+     0.5
+    ],
+    "term": "Tabs",
+    "layer": "Floor",
+    "why": "Ember underline marks the active tab.",
+    "tok": "tk-tab \u00b7 accent-strong 2px",
+    "side": "r",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "r2",
+    "at": "tl",
+    "term": "Right rail",
+    "layer": "Deck",
+    "why": "Panels about the selection. Dot means changed.",
+    "tok": "size-rail 56 \u00b7 accent dot",
+    "side": "r",
+    "dx": -2,
+    "dy": -2
+   },
+   {
+    "a": "bell",
+    "at": "tl",
+    "term": "Status bar",
+    "layer": "Deck",
+    "why": "Sync, branch, counts, bell.",
+    "tok": "size-statusbar 28 \u00b7 caption",
+    "side": "r",
+    "dx": -2,
+    "dy": -2
+   }
+  ]
+ },
+ {
+  "kind": "Screen \u00b7 4K",
+  "title": "Overview, everything in view",
+  "sub": "3840 \u00d7 2160 \u00b7 100% scale \u00b7 Night",
+  "w": 3840,
+  "h": 2160,
+  "specs": [
+   {
+    "a": "titlebar",
+    "at": [
+     0.6,
+     0.5
+    ],
+    "term": "Title bar",
+    "layer": "Deck",
+    "why": "Mark, project, branch, account. Still 48px.",
+    "tok": "size-titlebar 48 \u00b7 surface-chrome",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "railactive",
+    "at": "tl",
+    "term": "Side rail",
+    "layer": "Deck",
+    "why": "56px at every size. Icons do not grow.",
+    "tok": "size-rail 56 \u00b7 accent-strong marker",
+    "side": "l",
+    "dx": -2,
+    "dy": -2
+   },
+   {
+    "a": "rowsel",
+    "at": [
+     0.5,
+     0.5
+    ],
+    "term": "Tool window",
+    "layer": "Floor",
+    "why": "320px here. Wider only when labels need it.",
+    "tok": "size-sidebar 320 \u00b7 accent-subtle",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "head",
+    "at": [
+     0.15,
+     0.5
+    ],
+    "term": "Canvas",
+    "layer": "Floor",
+    "why": "Density holds. Controls stay 36px at any size.",
+    "tok": "size-control 36 \u00b7 space-8",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "panel",
+    "at": "tl",
+    "term": "Panel grid",
+    "layer": "Floor",
+    "why": "Six across at 3840. Add columns, not size.",
+    "tok": "grid 6 \u00d7 1fr \u00b7 gap space-4",
+    "side": "l",
+    "dx": 12,
+    "dy": 12
+   },
+   {
+    "a": "table",
+    "at": [
+     0.02,
+     0.5
+    ],
+    "term": "Table",
+    "layer": "Floor",
+    "why": "Twenty-eight rows visible. No pagination needed.",
+    "tok": "border-subtle \u00b7 rows 44px",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "primary",
+    "at": "tl",
+    "term": "Primary button",
+    "layer": "Lift",
+    "why": "One per view, whatever the screen.",
+    "tok": "accent \u00b7 accent-edge",
+    "side": "r",
+    "dx": -4,
+    "dy": -4
+   },
+   {
+    "a": "queue",
+    "at": "tl",
+    "term": "Short list",
+    "layer": "Floor",
+    "why": "Short lists live in a Panel beside the Table.",
+    "tok": "tk-panel \u00b7 tk-row 36",
+    "side": "r",
+    "dx": 10,
+    "dy": 10
+   },
+   {
+    "a": "code",
+    "at": [
+     0.97,
+     0.5
+    ],
+    "term": "Code block",
+    "layer": "Void",
+    "why": "Capped at 12 lines, then scrolls.",
+    "tok": "surface-sunken \u00b7 code 14 / 22",
+    "side": "r",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "inspector",
+    "at": [
+     0.5,
+     0.45
+    ],
+    "term": "Inspector",
+    "layer": "Floor",
+    "why": "Wider at 4K: 480px. Selection details and jobs.",
+    "tok": "width 480 \u00b7 surface-base",
+    "side": "r",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "r2",
+    "at": "tl",
+    "term": "Right rail",
+    "layer": "Deck",
+    "why": "Same three icons, same dot.",
+    "tok": "size-rail 56 \u00b7 accent dot",
+    "side": "r",
+    "dx": -2,
+    "dy": -2
+   },
+   {
+    "a": "bell",
+    "at": "tl",
+    "term": "Status bar",
+    "layer": "Deck",
+    "why": "28px. Reads the same on any screen.",
+    "tok": "size-statusbar 28 \u00b7 caption",
+    "side": "r",
+    "dx": -2,
+    "dy": -2
+   }
+  ]
+ },
+ {
+  "kind": "Screen \u00b7 4K",
+  "title": "Split canvas with notices",
+  "sub": "3840 \u00d7 2160 \u00b7 compare two builds \u00b7 Night",
+  "w": 3840,
+  "h": 2160,
+  "specs": [
+   {
+    "a": "splitA",
+    "at": "tr",
+    "term": "Split canvas",
+    "layer": "Floor",
+    "why": "Compare two builds. Equal halves, one divider.",
+    "tok": "border-subtle divider \u00b7 space-8",
+    "side": "l",
+    "dx": 0,
+    "dy": 60
+   },
+   {
+    "a": "rowsel",
+    "at": [
+     0.5,
+     0.5
+    ],
+    "term": "Tool window",
+    "layer": "Floor",
+    "why": "Picks what fills each half.",
+    "tok": "size-sidebar 320 \u00b7 accent-subtle",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "banner",
+    "at": [
+     0.82,
+     0.5
+    ],
+    "term": "Banner",
+    "layer": "Floor",
+    "why": "Says what is still true. Stays until fixed.",
+    "tok": "tk-banner--danger \u00b7 space-3",
+    "side": "r",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "splitB",
+    "at": [
+     0.5,
+     0.62
+    ],
+    "term": "Half canvas",
+    "layer": "Floor",
+    "why": "Same parts both sides, so differences stand out.",
+    "tok": "Panel \u00b7 Table \u00b7 Code block",
+    "side": "r",
+    "dx": 0,
+    "dy": 0
+   },
+   {
+    "a": "toast",
+    "at": "tr",
+    "term": "Toast",
+    "layer": "Float",
+    "why": "Just happened. Top right, clear of the banner.",
+    "tok": "surface-raised \u00b7 shadow-popover",
+    "side": "r",
+    "dx": -10,
+    "dy": 10
+   },
+   {
+    "a": "tray",
+    "at": "tl",
+    "term": "Notice tray",
+    "layer": "Float",
+    "why": "Rolls up from the bell. Keeps history.",
+    "tok": "surface-raised \u00b7 220ms rise",
+    "side": "r",
+    "dx": 20,
+    "dy": 10
+   },
+   {
+    "a": "statusbar",
+    "at": [
+     0.1,
+     0.5
+    ],
+    "term": "Status bar",
+    "layer": "Deck",
+    "why": "Bell lives at the far right.",
+    "tok": "size-statusbar 28 \u00b7 caption",
+    "side": "l",
+    "dx": 0,
+    "dy": 0
+   }
+  ]
+ }
+]
